@@ -124,7 +124,7 @@ export const CLINIC = {
   reviewCount: 24,
   instagram: "https://www.instagram.com/happyrootsdentistry_by_y.i_/",
   waMessage:
-    "Hello! I would like to book a dental appointment at Yashvantè Sorriso (Dr. Ishika Thakur), Indore. Please contact me shortly.",
+    "Hello! I would like to book a dental appointment with Dr Ishika Thakur, Indore. Please contact me shortly.",
 };
 
 export const WHATSAPP = `https://wa.me/${CLINIC.phone.replace("+", "")}?text=${encodeURIComponent(CLINIC.waMessage)}`;

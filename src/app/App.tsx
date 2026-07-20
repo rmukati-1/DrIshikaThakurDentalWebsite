@@ -450,12 +450,33 @@ function TreatmentModal({ t, onClose }: { t: Treatment; onClose: () => void }) {
   const [heroLoaded, setHeroLoaded] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKey);
+
+    const scrollY = window.scrollY;
+    const { body } = document;
+    const prev = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+      paddingRight: body.style.paddingRight,
+    };
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+
     return () => {
-      document.body.style.removeProperty("overflow");
       window.removeEventListener("keydown", onKey);
+      body.style.overflow = prev.overflow;
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.width = prev.width;
+      body.style.paddingRight = prev.paddingRight;
+      window.scrollTo(0, scrollY);
     };
   }, [onClose]);
 
@@ -605,6 +626,9 @@ function HomePage() {
   const [scrolled, setScrolled] = useState(false);
   const [selectedTreatment, setSelectedTreatment] = useState<Treatment | null>(null);
   const [showAllTreatments, setShowAllTreatments] = useState(false);
+  const treatmentsToggleRef = useRef<HTMLDivElement>(null);
+  const scrollToTreatmentsToggleRef = useRef(false);
+  const pageScrollRef = useRef(0);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [activeReview, setActiveReview] = useState(0);
@@ -655,6 +679,15 @@ function HomePage() {
   }, []);
 
   useEffect(() => {
+    if (!showAllTreatments && scrollToTreatmentsToggleRef.current) {
+      scrollToTreatmentsToggleRef.current = false;
+      requestAnimationFrame(() => {
+        treatmentsToggleRef.current?.scrollIntoView({ block: "center", behavior: "auto" });
+      });
+    }
+  }, [showAllTreatments]);
+
+  useEffect(() => {
     if (!slug) return;
     const t = TREATMENTS.find(t => t.id === slug);
     if (t) {
@@ -664,14 +697,24 @@ function HomePage() {
   }, [slug]);
 
   const openTreatment = (t: Treatment) => {
+    pageScrollRef.current = window.scrollY;
     setSelectedTreatment(t);
-    navigate(`/treatments/${t.id}`);
+    navigate(`/treatments/${t.id}`, { preventScrollReset: true });
     trackEvent("treatment_open", { treatment_id: t.id });
   };
 
   const closeTreatment = () => {
+    const scrollY = pageScrollRef.current;
     setSelectedTreatment(null);
-    if (slug) navigate("/");
+    if (slug) navigate("/", { preventScrollReset: true });
+    requestAnimationFrame(() => window.scrollTo(0, scrollY));
+  };
+
+  const toggleAllTreatments = () => {
+    setShowAllTreatments(prev => {
+      if (prev) scrollToTreatmentsToggleRef.current = true;
+      return !prev;
+    });
   };
 
   const onBookingSubmit = async (values: BookingFormValues) => {
@@ -831,7 +874,7 @@ function HomePage() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold leading-tight">Up to 20% Off — All Treatments</p>
                 <p className="text-[11px] text-white/65 mt-0.5 tabular-nums">
-                  Ends in {String(countdown.d).padStart(2, "0")}d : {String(countdown.h).padStart(2, "0")}h : {String(countdown.m).padStart(2, "0")}m : {String(countdown.s).padStart(2, "0")}s
+                  Ends in {String(countdown.d).padStart(2, "0")}d : {String(countdown.h).padStart(2, "0")}h : {String(countdown.m).padStart(2, "0")}m
                 </p>
               </div>
               <a
@@ -1021,9 +1064,9 @@ function HomePage() {
         </div>
 
         <FadeUp>
-          <div className="mt-12 text-center">
+          <div ref={treatmentsToggleRef} className="mt-12 text-center scroll-mt-24">
             <button
-              onClick={() => setShowAllTreatments(v => !v)}
+              onClick={toggleAllTreatments}
               className="group inline-flex items-center justify-center gap-2 bg-white text-[#111d33] font-semibold px-8 py-3.5 rounded-full border border-[rgba(31,60,104,0.2)] hover:border-[#1f3c68]/50 hover:shadow-xl hover:shadow-[#1f3c68]/10 hover:-translate-y-0.5 transition-all"
             >
               {showAllTreatments ? "Show Less" : `Read More — View All ${TREATMENTS.length} Treatments`}
@@ -1274,8 +1317,6 @@ function HomePage() {
                   <CountUnit value={countdown.h} label="Hours" />
                   <span className="text-white/40 text-2xl font-thin pb-5">:</span>
                   <CountUnit value={countdown.m} label="Min" />
-                  <span className="text-white/40 text-2xl font-thin pb-5">:</span>
-                  <CountUnit value={countdown.s} label="Sec" />
                 </div>
                 <p className="text-sm text-white/50 mb-10">Deadline: {OFFER_END_LABEL}</p>
               </>
