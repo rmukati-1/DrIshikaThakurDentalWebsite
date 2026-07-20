@@ -130,18 +130,30 @@ function CountUnit({ value, label }: { value: number; label: string }) {
 }
 
 /* ── Before/After Split — stacked top / bottom ── */
+function BeforeAfterCover({ src, alt, position }: { src: string; alt: string; position: string }) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className="absolute left-1/2 top-1/2 block h-full w-full min-h-[112%] min-w-[112%] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover"
+      style={{ objectPosition: position }}
+    />
+  );
+}
+
 function BeforeAfterSplit({ before, after, alt }: { before: string; after: string; alt: string }) {
   return (
-    <div className="absolute inset-0 select-none overflow-hidden bg-[#111d33]">
+    <div className="absolute inset-0 grid grid-rows-2 select-none overflow-hidden bg-[#111d33]">
       {/* Before — top half */}
-      <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden">
-        <img src={before} alt={`${alt} — before`} className="h-full w-full min-h-full min-w-full object-cover object-center scale-[1.02]" />
+      <div className="relative min-h-0 overflow-hidden">
+        <BeforeAfterCover src={before} alt={`${alt} — before`} position="50% 35%" />
         <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[11px] font-bold tracking-wider text-[#6e6a5e] px-3 py-1.5 rounded-full shadow">BEFORE</div>
       </div>
 
       {/* After — bottom half */}
-      <div className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden">
-        <img src={after} alt={`${alt} — after`} className="h-full w-full min-h-full min-w-full object-cover object-center scale-[1.02]" />
+      <div className="relative min-h-0 -mt-px overflow-hidden">
+        <BeforeAfterCover src={after} alt={`${alt} — after`} position="50% 65%" />
         <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-[11px] font-bold tracking-wider text-[#1f3c68] px-3 py-1.5 rounded-full shadow">AFTER</div>
       </div>
 
@@ -265,11 +277,11 @@ function BeforeAfterCarousel() {
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
           {cases.map((c, i) => (
-            <div key={c.id} className="w-full shrink-0 px-0.5" aria-hidden={i !== index}>
-              <div className={`bg-white rounded-[28px] border border-[rgba(31,60,104,0.1)] shadow-2xl shadow-[#1f3c68]/10 overflow-hidden transition-all duration-700 ${i === index ? "opacity-100 scale-100" : "opacity-40 scale-[0.97]"}`}>
+            <div key={c.id} className="w-full shrink-0" aria-hidden={i !== index}>
+              <div className={`bg-white rounded-[28px] border border-[rgba(31,60,104,0.1)] shadow-2xl shadow-[#1f3c68]/10 overflow-hidden transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
                 <div className="grid lg:grid-cols-[1.55fr_1fr]">
                   {/* Before/After column */}
-                  <div className="relative aspect-square w-full overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:min-h-[380px]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-auto lg:min-h-[380px]">
                     <BeforeAfterSplit before={c.before} after={c.after} alt={c.treatment} />
                   </div>
 
@@ -363,14 +375,9 @@ function SmileGalleryPage() {
             <img src={logoImg} alt="Yashvantè Sorriso logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
             <span className="font-bold tracking-tight font-['Playfair_Display',serif]">Yashvantè <span className="text-[#b8933f]">Sorriso</span></span>
           </Link>
-          <div className="flex items-center gap-3">
-            <Link to="/" className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f3c68] hover:text-[#111d33] transition-colors">
-              <ChevronLeft size={16} /> Back to Home
-            </Link>
-            <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 bg-[#1f3c68] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#152c50] transition-colors">
-              <Phone size={14} /> Call
-            </a>
-          </div>
+          <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 bg-[#1f3c68] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#152c50] transition-colors">
+            <Phone size={14} /> Call
+          </a>
         </div>
       </header>
 
@@ -389,7 +396,7 @@ function SmileGalleryPage() {
           {BEFORE_AFTER_CASES.map((c, i) => (
             <FadeUp key={c.id} delay={i * 80}>
               <div className="group h-full bg-white rounded-[24px] border border-[rgba(31,60,104,0.1)] shadow-lg shadow-[#1f3c68]/5 overflow-hidden hover:shadow-2xl hover:shadow-[#1f3c68]/10 hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                <div className="relative aspect-square w-full overflow-hidden">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <BeforeAfterSplit before={c.before} after={c.after} alt={c.treatment} />
                 </div>
                 <div className="p-6 text-center">
@@ -1251,7 +1258,7 @@ function HomePage() {
               <FadeUp key={i} delay={i * 60} className={i === 0 ? "md:col-span-2 md:row-span-2 min-h-0" : "min-h-0"}>
                 <div className={`relative w-full overflow-hidden rounded-2xl ${i === 0 ? "aspect-[4/3] md:aspect-auto md:h-[420px]" : "aspect-[4/3] md:aspect-auto md:h-[204px]"}`}>
                   <img src={src} alt={`Clinic space ${i + 1}`} loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover object-center" />
+                    className="absolute inset-0 block h-full w-full min-h-full min-w-full object-cover object-center scale-[1.02]" />
                 </div>
               </FadeUp>
             ))}

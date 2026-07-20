@@ -118,8 +118,8 @@ export const CLINIC = {
   mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     "Dr Ishika Thakur, 10 Annapurna Rd, near Royal Enfield showroom, Model Town Colony, Indore, Madhya Pradesh 452009",
   )}`,
-  hoursShort: "Daily 4:00 pm – 9:30 pm",
-  hoursDetail: "Monday to Sunday · 4:00 pm – 9:30 pm",
+  hoursShort: "Mon–Sat 4:00 pm – 9:30 pm · Sun by appointment",
+  hoursDetail: "Monday to Saturday · 4:00 pm – 9:30 pm · Sunday by appointment",
   rating: "5.0",
   reviewCount: 24,
   instagram: "https://www.instagram.com/happyrootsdentistry_by_y.i_/",
@@ -729,7 +729,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What are the timings?",
-    a: "We are open every day, Monday to Sunday, from 4:00 pm to 9:30 pm, making it easy to visit after office or college.",
+    a: "We are open Monday to Saturday from 4:00 pm to 9:30 pm. Sunday visits are available by appointment.",
   },
   {
     q: "How do I book an appointment?",
