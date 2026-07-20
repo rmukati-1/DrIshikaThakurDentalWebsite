@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { Routes, Route, Link, useNavigate, useParams } from "react-router";
+import { Routes, Route, Link, useParams } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -29,7 +29,6 @@ import {
   BEFORE_AFTER_CASES,
   STATS,
   FAQ_ITEMS,
-  type Treatment,
 } from "./clinicData";
 
 const PHONE = CLINIC.phone;
@@ -455,175 +454,196 @@ function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
 }
 
 /* ════════════════════════════════════════════
-   TREATMENT MODAL
+   TREATMENT DETAIL PAGE
 ════════════════════════════════════════════ */
-function TreatmentModal({ t, onClose }: { t: Treatment; onClose: () => void }) {
+function TreatmentPage() {
+  const { slug } = useParams<{ slug: string }>();
   const [tab, setTab] = useState<"overview" | "process" | "faq">("overview");
   const [heroLoaded, setHeroLoaded] = useState(false);
+  const t = TREATMENTS.find(item => item.id === slug);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
+    window.scrollTo(0, 0);
+    if (t) {
+      document.title = `${t.title} — Dr Jain Dental Studio, Indore`;
+      trackEvent("treatment_view", { treatment_id: t.id });
+    } else {
+      document.title = "Treatment — Dr Jain Dental Studio, Indore";
+    }
+  }, [t]);
 
-    const scrollY = window.scrollY;
-    const { body } = document;
-    const prev = {
-      overflow: body.style.overflow,
-      position: body.style.position,
-      top: body.style.top,
-      width: body.style.width,
-      paddingRight: body.style.paddingRight,
-    };
-    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
-    body.style.overflow = "hidden";
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.width = "100%";
-    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+  useEffect(() => {
+    setTab("overview");
+    setHeroLoaded(false);
+  }, [slug]);
 
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      body.style.overflow = prev.overflow;
-      body.style.position = prev.position;
-      body.style.top = prev.top;
-      body.style.width = prev.width;
-      body.style.paddingRight = prev.paddingRight;
-      window.scrollTo(0, scrollY);
-    };
-  }, [onClose]);
+  if (!t) {
+    return (
+      <div className="min-h-screen bg-[#faf7f0] flex flex-col items-center justify-center px-6 text-center" style={{ fontFamily: "'Manrope', sans-serif" }}>
+        <h1 className="text-3xl font-bold text-[#111d33] tracking-tight">Treatment not found</h1>
+        <p className="mt-3 text-[#6e6a5e]">This treatment page does not exist or may have moved.</p>
+        <Link to="/" className="mt-8 inline-flex items-center gap-2 bg-[#1f3c68] text-white font-semibold px-7 py-3.5 rounded-full hover:bg-[#152c50] transition-colors">
+          Back to Home
+        </Link>
+      </div>
+    );
+  }
 
   const Icon = t.icon;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-6" role="dialog" aria-modal="true" aria-label={t.title}>
-      {/* backdrop */}
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-md" onClick={onClose} />
+    <div className="min-h-screen bg-[#faf7f0] text-[#111d33]" style={{ fontFamily: "'Manrope', sans-serif" }}>
+      {/* Top bar — same pattern as Smile Gallery */}
+      <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[rgba(31,60,104,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5">
+            <img src={logoImg} alt="Yashvantè Sorriso logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
+            <span className="font-bold tracking-tight font-['Playfair_Display',serif]">Yashvantè <span className="text-[#b8933f]">Sorriso</span></span>
+          </Link>
+          <div className="flex items-center gap-3">
+            <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 bg-[#1f3c68] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#152c50] transition-colors">
+              <Phone size={14} /> Call
+            </a>
+          </div>
+        </div>
+      </header>
 
-      {/* panel */}
-      <div className="relative w-full md:max-w-4xl md:max-h-[90vh] h-[95vh] md:h-auto bg-white md:rounded-3xl overflow-hidden flex flex-col shadow-2xl"
-        style={{ animation: "slideUp 0.4s cubic-bezier(0.32,0.72,0,1)" }}>
-
-        {/* hero image */}
-        <div className={`relative h-52 md:h-72 shrink-0 bg-gradient-to-br ${t.color}`}>
-          <img src={t.heroImage} alt={t.title} onLoad={() => setHeroLoaded(true)}
-            className={`w-full h-full object-cover transition-opacity duration-500 ${heroLoaded ? "opacity-100" : "opacity-0"}`} />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-          <button onClick={onClose}
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#111d33] shadow-lg ring-2 ring-white/80 flex items-center justify-center hover:bg-[#1f3c68] hover:scale-105 transition-all"
-            aria-label="Close">
-            <X size={18} className="text-white" />
-          </button>
-          <div className="absolute bottom-5 left-6 right-6">
+      {/* Hero */}
+      <section className={`relative h-64 md:h-80 bg-gradient-to-br ${t.color}`}>
+        <img src={t.heroImage} alt={t.title} onLoad={() => setHeroLoaded(true)}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${heroLoaded ? "opacity-100" : "opacity-0"}`} />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1428]/75 via-[#0a1428]/25 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 px-6 pb-8">
+          <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-7 h-7 rounded-xl flex items-center justify-center" style={{ backgroundColor: t.accent + "30" }}>
-                <Icon size={14} style={{ color: t.accent }} />
+              <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-white/95 shadow">
+                <Icon size={16} style={{ color: t.accent }} />
               </div>
               <span className="text-xs font-bold text-white/80 uppercase tracking-widest">Treatment</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">{t.title}</h2>
-            <p className="text-white/80 text-sm mt-1">{t.tagline}</p>
+            <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight font-['Playfair_Display',serif]">{t.title}</h1>
+            <p className="text-white/85 text-sm md:text-base mt-2 max-w-2xl">{t.tagline}</p>
           </div>
         </div>
+      </section>
 
-        {/* meta strip */}
-        <div className="shrink-0 grid grid-cols-3 divide-x divide-[rgba(31,60,104,0.1)] border-b border-[rgba(31,60,104,0.08)] bg-[#faf7f0]">
+      {/* Meta strip */}
+      <div className="bg-white border-b border-[rgba(31,60,104,0.08)]">
+        <div className="max-w-4xl mx-auto grid grid-cols-3 divide-x divide-[rgba(31,60,104,0.1)]">
           {[{ label: "Duration", val: t.duration }, { label: "Sessions", val: t.sessions }, { label: "Recovery", val: t.recovery }].map(m => (
-            <div key={m.label} className="px-5 py-3 text-center">
+            <div key={m.label} className="px-4 py-4 text-center">
               <p className="text-[10px] font-bold uppercase tracking-widest text-[#6e6a5e]">{m.label}</p>
               <p className="text-sm font-bold text-[#111d33] mt-0.5">{m.val}</p>
             </div>
           ))}
         </div>
+      </div>
 
-        {/* tabs */}
-        <div className="shrink-0 flex gap-1 px-6 pt-4 pb-0 border-b border-[rgba(31,60,104,0.08)]">
+      {/* Tabs + content */}
+      <section className="max-w-4xl mx-auto px-6 py-10">
+        <div className="flex gap-1 border-b border-[rgba(31,60,104,0.08)] mb-8">
           {(["overview", "process", "faq"] as const).map(tb => (
-            <button key={tb} onClick={() => setTab(tb)}
-              className={`px-4 py-2 text-sm font-semibold rounded-t-xl capitalize transition-all ${tab === tb ? "text-[#1f3c68] border-b-2 border-[#1f3c68]" : "text-[#6e6a5e] hover:text-[#111d33]"}`}>
+            <button key={tb} type="button" onClick={() => setTab(tb)}
+              className={`px-4 py-2.5 text-sm font-semibold rounded-t-xl capitalize transition-all ${tab === tb ? "text-[#1f3c68] border-b-2 border-[#1f3c68]" : "text-[#6e6a5e] hover:text-[#111d33]"}`}>
               {tb === "faq" ? "FAQ" : tb.charAt(0).toUpperCase() + tb.slice(1)}
             </button>
           ))}
         </div>
 
-        {/* scrollable body */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-6">
-          {tab === "overview" && (
-            <div className="space-y-6">
-              <p className="text-[#6e6a5e] leading-relaxed text-sm">{t.longDesc}</p>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-[#111d33] mb-3">Benefits</h4>
-                  <ul className="space-y-2">
-                    {t.benefits.map(b => (
-                      <li key={b} className="flex items-start gap-2.5 text-sm text-[#6e6a5e]">
-                        <Check size={14} className="shrink-0 mt-0.5" style={{ color: t.accent }} />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-[#111d33] mb-3">Ideal For</h4>
-                  <ul className="space-y-2">
-                    {t.ideal.map(id => (
-                      <li key={id} className="flex items-start gap-2.5 text-sm text-[#6e6a5e]">
-                        <div className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5" style={{ backgroundColor: t.accent }} />
-                        {id}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {tab === "process" && (
-            <div className="space-y-4">
-              <p className="text-sm text-[#6e6a5e] mb-2">Here's exactly what to expect, step by step — explained with pictures so nothing feels unknown.</p>
-              {t.steps.map((step, i) => (
-                <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl border border-[rgba(31,60,104,0.08)] bg-[#faf7f0]/60 hover:bg-[#faf7f0] transition-colors overflow-hidden">
-                  <div className="relative shrink-0 w-full sm:w-44 aspect-[3/2] sm:aspect-auto sm:h-28 rounded-xl overflow-hidden bg-[#f4efe3]">
-                    <img
-                      src={step.image ?? PROCESS_STEP_IMAGES[i % PROCESS_STEP_IMAGES.length]}
-                      alt={`${step.title} — ${t.title}`}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover object-center"
-                    />
-                    <div className="absolute top-2 left-2 w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold text-white shadow-md"
-                      style={{ backgroundColor: t.accent }}>
-                      {i + 1}
-                    </div>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[#111d33] text-sm">{step.title}</p>
-                    <p className="text-sm text-[#6e6a5e] mt-1 leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
-              ))}
-
-              {/* aftercare & recovery */}
-              <div className="mt-6 rounded-2xl p-5 border border-[rgba(31,60,104,0.1)]" style={{ backgroundColor: t.accent + "0d" }}>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-[#111d33] mb-3">Aftercare & Recovery</h4>
-                <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
-                  {t.aftercare.map(item => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#6e6a5e]">
+        {tab === "overview" && (
+          <div className="space-y-6">
+            <p className="text-[#6e6a5e] leading-relaxed">{t.longDesc}</p>
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div className="bg-white rounded-2xl border border-[rgba(31,60,104,0.08)] p-6">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-[#111d33] mb-3">Benefits</h2>
+                <ul className="space-y-2">
+                  {t.benefits.map(b => (
+                    <li key={b} className="flex items-start gap-2.5 text-sm text-[#6e6a5e]">
                       <Check size={14} className="shrink-0 mt-0.5" style={{ color: t.accent }} />
-                      {item}
+                      {b}
                     </li>
                   ))}
                 </ul>
-                <p className="text-xs text-[#6e6a5e] mt-4">
-                  Any doubt after treatment? Message us on WhatsApp — we guide you at every step.
-                </p>
+              </div>
+              <div className="bg-white rounded-2xl border border-[rgba(31,60,104,0.08)] p-6">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-[#111d33] mb-3">Ideal For</h2>
+                <ul className="space-y-2">
+                  {t.ideal.map(id => (
+                    <li key={id} className="flex items-start gap-2.5 text-sm text-[#6e6a5e]">
+                      <div className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5" style={{ backgroundColor: t.accent }} />
+                      {id}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {tab === "faq" && (
+        {tab === "process" && (
+          <div className="space-y-4">
+            <p className="text-sm text-[#6e6a5e] mb-2">Here's exactly what to expect, step by step — explained with pictures so nothing feels unknown.</p>
+            {t.steps.map((step, i) => (
+              <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl border border-[rgba(31,60,104,0.08)] bg-white hover:bg-[#faf7f0] transition-colors overflow-hidden">
+                <div className="relative shrink-0 w-full sm:w-44 aspect-[3/2] sm:aspect-auto sm:h-28 rounded-xl overflow-hidden bg-[#f4efe3]">
+                  <img
+                    src={step.image ?? PROCESS_STEP_IMAGES[i % PROCESS_STEP_IMAGES.length]}
+                    alt={`${step.title} — ${t.title}`}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute top-2 left-2 w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold text-white shadow-md"
+                    style={{ backgroundColor: t.accent }}>
+                    {i + 1}
+                  </div>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold text-[#111d33] text-sm">{step.title}</p>
+                  <p className="text-sm text-[#6e6a5e] mt-1 leading-relaxed">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+
+            <div className="mt-6 rounded-2xl p-5 border border-[rgba(31,60,104,0.1)] bg-white" style={{ backgroundColor: t.accent + "0d" }}>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-[#111d33] mb-3">Aftercare & Recovery</h2>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                {t.aftercare.map(item => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#6e6a5e]">
+                    <Check size={14} className="shrink-0 mt-0.5" style={{ color: t.accent }} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-[#6e6a5e] mt-4">
+                Any doubt after treatment? Message us on WhatsApp — we guide you at every step.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {tab === "faq" && (
+          <div className="bg-white rounded-2xl border border-[rgba(31,60,104,0.08)] px-6">
             <FAQAccordion items={t.faq} />
-          )}
+          </div>
+        )}
+
+        {/* Bottom CTA */}
+        <div className="mt-14 text-center bg-[#111d33] rounded-[28px] px-8 py-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight font-['Playfair_Display',serif]">Ready to get started?</h2>
+          <p className="mt-3 text-white/60 max-w-lg mx-auto">Book a consultation with Dr. Ishika Thakur and we will guide you on whether {t.title.toLowerCase()} is right for you.</p>
+          <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href={`tel:${PHONE}`} className="inline-flex items-center justify-center gap-2 bg-[#c6a15b] text-[#111d33] font-semibold px-7 py-3.5 rounded-full hover:bg-[#d4af5f] transition-all hover:-translate-y-0.5">
+              <Phone size={16} /> Call Now
+            </a>
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-full hover:bg-white/15 transition-all hover:-translate-y-0.5">
+              <MessageCircle size={16} /> Chat on WhatsApp
+            </a>
+            <Link to="/#book" className="inline-flex items-center justify-center gap-2 bg-white text-[#111d33] font-semibold px-7 py-3.5 rounded-full hover:bg-white/90 transition-all hover:-translate-y-0.5">
+              Request Appointment
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
@@ -632,15 +652,11 @@ function TreatmentModal({ t, onClose }: { t: Treatment; onClose: () => void }) {
    MAIN APP
 ════════════════════════════════════════════ */
 function HomePage() {
-  const navigate = useNavigate();
-  const { slug } = useParams<{ slug?: string }>();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [selectedTreatment, setSelectedTreatment] = useState<Treatment | null>(null);
   const [showAllTreatments, setShowAllTreatments] = useState(false);
   const treatmentsToggleRef = useRef<HTMLDivElement>(null);
   const scrollToTreatmentsToggleRef = useRef(false);
-  const pageScrollRef = useRef(0);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [activeReview, setActiveReview] = useState(0);
@@ -698,29 +714,6 @@ function HomePage() {
       });
     }
   }, [showAllTreatments]);
-
-  useEffect(() => {
-    if (!slug) return;
-    const t = TREATMENTS.find(t => t.id === slug);
-    if (t) {
-      setSelectedTreatment(t);
-      trackEvent("treatment_view", { treatment_id: t.id });
-    }
-  }, [slug]);
-
-  const openTreatment = (t: Treatment) => {
-    pageScrollRef.current = window.scrollY;
-    setSelectedTreatment(t);
-    navigate(`/treatments/${t.id}`, { preventScrollReset: true });
-    trackEvent("treatment_open", { treatment_id: t.id });
-  };
-
-  const closeTreatment = () => {
-    const scrollY = pageScrollRef.current;
-    setSelectedTreatment(null);
-    if (slug) navigate("/", { preventScrollReset: true });
-    requestAnimationFrame(() => window.scrollTo(0, scrollY));
-  };
 
   const toggleAllTreatments = () => {
     setShowAllTreatments(prev => {
@@ -781,9 +774,6 @@ function HomePage() {
         className="fixed bottom-[5.75rem] right-5 z-50 w-14 h-14 rounded-full bg-[#1f3c68] shadow-xl flex items-center justify-center hover:bg-[#16294a] hover:scale-110 transition-all">
         <Phone size={22} className="text-white" />
       </a>
-
-      {/* ── Treatment Modal ── */}
-      {selectedTreatment && <TreatmentModal t={selectedTreatment} onClose={closeTreatment} />}
 
       {/* ════ NAV ════ */}
       <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${scrolled ? "bg-white/80 backdrop-blur-xl shadow-sm border-b border-[rgba(31,60,104,0.08)]" : "bg-transparent"}`}>
@@ -1045,8 +1035,9 @@ function HomePage() {
             const Icon = t.icon;
             return (
               <FadeUp key={t.id} delay={i * 60} className="h-full">
-                <button
-                  onClick={() => openTreatment(t)}
+                <Link
+                  to={`/treatments/${t.id}`}
+                  onClick={() => trackEvent("treatment_open", { treatment_id: t.id })}
                   className={`group w-full h-full flex flex-col text-left bg-gradient-to-br ${t.color} border border-[rgba(0,0,0,0.05)] rounded-3xl hover:shadow-2xl transition-all duration-400 hover:-translate-y-2 hover:scale-[1.01] cursor-pointer relative overflow-hidden`}
                 >
                   {/* card image */}
@@ -1069,7 +1060,7 @@ function HomePage() {
                       <Info size={12} /> Learn more
                     </div>
                   </div>
-                </button>
+                </Link>
               </FadeUp>
             );
           })}
@@ -1604,7 +1595,7 @@ function HomePage() {
               <ul className="space-y-2">
                 {TREATMENTS.map(t => (
                   <li key={t.id}>
-                    <button onClick={() => openTreatment(t)} className="text-sm text-white/60 hover:text-white transition-colors text-left">{t.title}</button>
+                    <Link to={`/treatments/${t.id}`} onClick={() => trackEvent("treatment_open", { treatment_id: t.id })} className="text-sm text-white/60 hover:text-white transition-colors text-left">{t.title}</Link>
                   </li>
                 ))}
               </ul>
@@ -1655,7 +1646,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/treatments/:slug" element={<HomePage />} />
+      <Route path="/treatments/:slug" element={<TreatmentPage />} />
       <Route path="/smile-gallery" element={<SmileGalleryPage />} />
     </Routes>
   );
