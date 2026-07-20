@@ -377,12 +377,7 @@ function SmileGalleryPage() {
       {/* Top bar */}
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[rgba(31,60,104,0.08)]">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link
-            to="/"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
-            aria-label="Go to homepage"
-          >
+          <Link to="/" className="flex items-center gap-2.5">
             <img src={logoImg} alt="Yashvantè Sorriso logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
             <span className="font-bold tracking-tight font-['Playfair_Display',serif]">Yashvantè <span className="text-[#b8933f]">Sorriso</span></span>
           </Link>
@@ -727,18 +722,6 @@ function HomePage() {
     requestAnimationFrame(() => window.scrollTo(0, scrollY));
   };
 
-  const goHome = () => {
-    setMenuOpen(false);
-    if (slug || selectedTreatment) {
-      setSelectedTreatment(null);
-      navigate("/", { preventScrollReset: true });
-    }
-    if (window.location.hash) {
-      window.history.replaceState(null, "", "/");
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const toggleAllTreatments = () => {
     setShowAllTreatments(prev => {
       if (prev) scrollToTreatmentsToggleRef.current = true;
@@ -805,18 +788,13 @@ function HomePage() {
       {/* ════ NAV ════ */}
       <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${scrolled ? "bg-white/80 backdrop-blur-xl shadow-sm border-b border-[rgba(31,60,104,0.08)]" : "bg-transparent"}`}>
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={goHome}
-            className="flex items-center gap-2.5 text-left hover:opacity-80 transition-opacity"
-            aria-label="Go to homepage"
-          >
+          <div className="flex items-center gap-2.5">
             <img src={logoImg} alt="Yashvantè Sorriso logo"
               className="w-10 h-10 rounded-full object-cover ring-1 ring-[#c6a15b]/50 shadow-sm" />
             <span className="font-bold text-[#111d33] tracking-tight text-lg font-['Playfair_Display',serif]">
               Yashvantè <span className="text-[#c6a15b]">Sorriso</span>
             </span>
-          </button>
+          </div>
           <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {[
               { label: "Services", href: "#services" },
