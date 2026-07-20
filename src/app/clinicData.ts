@@ -536,7 +536,7 @@ export const TREATMENTS: Treatment[] = [
     heroImage: "https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=700&h=500&fit=crop&auto=format",
     desc: "Regular cleaning, cavity fillings and checkup offers — for kids to elders.",
     longDesc:
-      "At Yashvantè Sorriso we start with a proper checkup — X-ray when needed — then explain the plan in simple words. Scaling and polishing reduce buildup and bad breath. Catching cavities early often means a small filling is enough. For pain or sensitivity we diagnose first, then treat. The clinic is kept clean and the team is friendly — something patients often mention on Google.",
+      "We begin with a proper checkup and, when needed, an X-ray so you understand the problem clearly before treatment starts. Scaling and polishing help reduce buildup, stains, and bad breath, while early cavities can often be treated with a simple filling. If you have pain or sensitivity, we first find the cause and then recommend the most suitable treatment. The clinic is clean, welcoming, and designed to make every visit feel comfortable.",
     price: "From checkup",
     priceNote: "Limited-time free dental checkup offers available",
     duration: "30–60 min",
@@ -567,9 +567,9 @@ export const TREATMENTS: Treatment[] = [
       "Book a cleaning every 6 months",
     ],
     faq: [
-      { q: "When should I visit first?", a: "Before pain starts is best — a cleaning every 6 months is ideal. Children’s first visits are better early." },
-      { q: "How do I book an appointment?", a: "Call or WhatsApp us — we reply quickly." },
-      { q: "I am scared of the dentist. What then?", a: "Tell us first. We explain each step slowly and keep comfort as the priority." },
+      { q: "When should I book a visit?", a: "Ideally before pain starts. A routine dental checkup and cleaning every 6 months helps prevent bigger problems later." },
+      { q: "How do I book an appointment?", a: "Call or WhatsApp us and we will help you book quickly." },
+      { q: "I am scared of the dentist. What should I do?", a: "Let us know before treatment begins. We explain each step slowly and make your comfort a priority throughout the visit." },
     ],
   },
 ];
@@ -729,15 +729,15 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What are the timings?",
-    a: "Open every day — Monday to Sunday, 4:00 pm to 9:30 pm. Easy to visit after office or college.",
+    a: "We are open every day, Monday to Sunday, from 4:00 pm to 9:30 pm, making it easy to visit after office or college.",
   },
   {
     q: "How do I book an appointment?",
-    a: "Call +91 92327 09987, or send a WhatsApp booking message — we contact you shortly.",
+    a: "Call +91 92327 09987 or send us a WhatsApp message, and we will contact you shortly.",
   },
   {
     q: "Is there any ongoing offer?",
-    a: "Yes — up to 20% off on all dental treatments till 31st July 2026. Call or WhatsApp to book your appointment and confirm the offer.",
+    a: "Yes. Up to 20% off is available on all dental treatments until 31st July 2026. Call or WhatsApp to confirm the offer and book your appointment.",
   },
   {
     q: "How much will treatment cost?",
@@ -745,6 +745,6 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Is the clinic clean and well maintained?",
-    a: "Yes. Patients often mention a clean clinic and friendly staff on Google. We take hygiene seriously.",
+    a: "Yes. Patients often mention the clean clinic environment and friendly staff in their reviews, and we take hygiene very seriously.",
   },
 ];

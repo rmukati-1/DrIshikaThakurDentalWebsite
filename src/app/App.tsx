@@ -132,16 +132,16 @@ function CountUnit({ value, label }: { value: number; label: string }) {
 /* ── Before/After Split — stacked top / bottom ── */
 function BeforeAfterSplit({ before, after, alt }: { before: string; after: string; alt: string }) {
   return (
-    <div className="relative w-full h-full select-none bg-[#f4efe3]">
+    <div className="absolute inset-0 select-none overflow-hidden bg-[#111d33]">
       {/* Before — top half */}
       <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden">
-        <img src={before} alt={`${alt} — before`} className="w-full h-full object-cover object-center" />
+        <img src={before} alt={`${alt} — before`} className="h-full w-full min-h-full min-w-full object-cover object-center scale-[1.02]" />
         <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[11px] font-bold tracking-wider text-[#6e6a5e] px-3 py-1.5 rounded-full shadow">BEFORE</div>
       </div>
 
       {/* After — bottom half */}
       <div className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden">
-        <img src={after} alt={`${alt} — after`} className="w-full h-full object-cover object-center" />
+        <img src={after} alt={`${alt} — after`} className="h-full w-full min-h-full min-w-full object-cover object-center scale-[1.02]" />
         <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-[11px] font-bold tracking-wider text-[#1f3c68] px-3 py-1.5 rounded-full shadow">AFTER</div>
       </div>
 
@@ -197,7 +197,7 @@ function VideoModal({ videoId, videoSrc, title, onClose }: { videoId: string; vi
 
   const modal = (
     <div
-      className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#0a1428]/92 p-4"
+      className="fixed inset-0 z-[99999] flex min-h-[100dvh] w-full flex-col items-center justify-center bg-[#0a1428] p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -207,12 +207,11 @@ function VideoModal({ videoId, videoSrc, title, onClose }: { videoId: string; vi
         className="relative w-full max-w-sm"
         onClick={(e) => e.stopPropagation()}
       >
-        <p className="mb-3 text-sm font-semibold text-white">{title}</p>
-
         {videoSrc ? (
           <div className="relative overflow-hidden rounded-2xl bg-black shadow-2xl ring-2 ring-white/20">
             <video
               src={videoSrc}
+              title=""
               controls
               autoPlay
               playsInline
@@ -270,7 +269,7 @@ function BeforeAfterCarousel() {
               <div className={`bg-white rounded-[28px] border border-[rgba(31,60,104,0.1)] shadow-2xl shadow-[#1f3c68]/10 overflow-hidden transition-all duration-700 ${i === index ? "opacity-100 scale-100" : "opacity-40 scale-[0.97]"}`}>
                 <div className="grid lg:grid-cols-[1.55fr_1fr]">
                   {/* Before/After column */}
-                  <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[380px]">
+                  <div className="relative aspect-square w-full overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:min-h-[380px]">
                     <BeforeAfterSplit before={c.before} after={c.after} alt={c.treatment} />
                   </div>
 
@@ -352,7 +351,7 @@ function BeforeAfterCarousel() {
 function SmileGalleryPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Smile Gallery — Yashvantè Sorriso, Indore";
+    document.title = "Smile Gallery — Dr Jain Dental Studio, Indore";
   }, []);
 
   return (
@@ -380,7 +379,7 @@ function SmileGalleryPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-[#1f3c68] mb-3">Real Patients · Real Results</p>
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-['Playfair_Display',serif]">Smile Gallery</h1>
         <p className="mt-4 text-[#6e6a5e] max-w-xl mx-auto">
-          Every smile here belongs to a real patient treated by Dr. Ishika Thakur.
+          Each case here reflects real treatment outcomes by Dr. Ishika Thakur, with a focus on natural-looking, confident smiles.
         </p>
       </section>
 
@@ -390,7 +389,7 @@ function SmileGalleryPage() {
           {BEFORE_AFTER_CASES.map((c, i) => (
             <FadeUp key={c.id} delay={i * 80}>
               <div className="group h-full bg-white rounded-[24px] border border-[rgba(31,60,104,0.1)] shadow-lg shadow-[#1f3c68]/5 overflow-hidden hover:shadow-2xl hover:shadow-[#1f3c68]/10 hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                <div className="relative aspect-square">
+                <div className="relative aspect-square w-full overflow-hidden">
                   <BeforeAfterSplit before={c.before} after={c.after} alt={c.treatment} />
                 </div>
                 <div className="p-6 text-center">
@@ -406,7 +405,7 @@ function SmileGalleryPage() {
         <FadeUp>
           <div className="mt-16 text-center bg-[#111d33] rounded-[28px] px-8 py-14">
             <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight font-['Playfair_Display',serif]">Your smile could be next.</h2>
-            <p className="mt-3 text-white/60 max-w-lg mx-auto">Book a consultation with Dr. Ishika Thakur and see what's possible for your smile.</p>
+            <p className="mt-3 text-white/60 max-w-lg mx-auto">Book a consultation with Dr. Ishika Thakur and discover the most suitable treatment for your smile, comfort, and confidence.</p>
             <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
               <a href={`tel:${PHONE}`} className="inline-flex items-center justify-center gap-2 bg-[#c6a15b] text-[#111d33] font-semibold px-7 py-3.5 rounded-full hover:bg-[#d4af5f] transition-all hover:-translate-y-0.5">
                 <Phone size={16} /> Call Now
@@ -918,10 +917,10 @@ function HomePage() {
             </FadeUp>
             <FadeUp delay={160}>
               <p className="text-lg text-[#6e6a5e] leading-relaxed mb-4 max-w-md">
-                Looking for a dentist you can truly trust?
+                Looking for a dentist you can trust with your smile?
               </p>
               <p className="text-base text-[#6e6a5e] leading-relaxed mb-6 max-w-md">
-                At Dr Jain Dental Studio, Dr. Ishika Thakur believes every patient deserves honest advice, gentle treatment, and complete transparency before any procedure begins. Whether you're suffering from tooth pain, need a routine checkup, want a brighter smile, or need to replace missing teeth — we explain every treatment in simple language, answer every question, and recommend only what is genuinely necessary.
+                At Dr Jain Dental Studio, Dr. Ishika Thakur focuses on honest advice, gentle care, and clear communication before any treatment begins. Whether you have tooth pain, need a routine checkup, want a brighter smile, or need to replace missing teeth, every option is explained in simple language so you can choose with confidence.
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 mb-8 max-w-md">
                 {[
@@ -1019,7 +1018,7 @@ function HomePage() {
             <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight">
               Clear care,<br /><span className="text-[#6e6a5e] font-normal">explained simply.</span>
             </h2>
-            <p className="mt-4 text-[#6e6a5e] max-w-md mx-auto">Tap any card to see what the treatment involves, how many visits you need, and who it is best for.</p>
+            <p className="mt-4 text-[#6e6a5e] max-w-md mx-auto">Explore treatments designed to restore comfort, function, and confidence. Tap any card to see how it works, how many visits it may need, and who it suits best.</p>
           </div>
         </FadeUp>
 
@@ -1095,7 +1094,7 @@ function HomePage() {
               >
                 View Full Smile Gallery <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <p className="mt-3 text-xs text-[#6e6a5e]">See all our before &amp; after cases in one place</p>
+              <p className="mt-3 text-xs text-[#6e6a5e]">See more real smile transformations in one place.</p>
             </div>
           </FadeUp>
         </div>
@@ -1129,16 +1128,16 @@ function HomePage() {
             <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight leading-tight mb-5">{CLINIC.doctor}</h2>
             <p className="text-sm font-semibold text-[#c6a15b] mb-4">{CLINIC.doctorTitle}</p>
             <p className="text-lg text-[#6e6a5e] leading-relaxed mb-4">
-              Choosing a dentist is about more than treating teeth — it's about finding someone you can trust.
+              Choosing a dentist is not just about treatment. It is about feeling heard, informed, and comfortable at every step.
             </p>
             <p className="text-[#6e6a5e] leading-relaxed mb-4">
-              Dr. Ishika Thakur is known for her gentle approach, patient-first philosophy and commitment to honest dental care. Every treatment begins by listening carefully, understanding your concerns and explaining every available option before any procedure starts. Whether you need a routine cleaning, root canal treatment, tooth-coloured fillings, crowns, implants, braces, aligners, dentures, teeth whitening or a complete smile rehabilitation — every plan is personalised to your needs. Not rushed, not pressured, and never driven by unnecessary procedures.
+              Dr. Ishika Thakur is known for her gentle approach, patient-first mindset, and commitment to ethical dental care. Every consultation begins with careful listening, a clear diagnosis, and practical guidance that helps you understand exactly what is needed and why.
             </p>
             <p className="text-[#6e6a5e] leading-relaxed mb-4">
-              Our goal is simple: help you eat comfortably, smile confidently, and leave every appointment knowing you've received ethical, high-quality dental care.
+              From routine cleanings and fillings to root canal treatment, crowns, implants, braces, aligners, dentures, and smile makeovers, every plan is tailored to your needs. Nothing rushed, nothing unnecessary, and nothing hidden.
             </p>
             <p className="text-[#6e6a5e] leading-relaxed mb-8">
-              Conveniently located on Annapurna Road, Indore, Dr Jain Dental Studio combines advanced dental technology with a warm, welcoming environment designed to make every patient feel relaxed. From your very first consultation to your final smile, every visit stays comfortable, transparent and stress-free.
+              Located on Annapurna Road in Indore, Dr Jain Dental Studio combines modern dental technology with a calm, welcoming environment so you can feel relaxed from your first visit to your final result.
             </p>
             <div className="flex flex-wrap gap-2.5">
               {[
@@ -1161,11 +1160,11 @@ function HomePage() {
         <div className="max-w-7xl mx-auto px-6 relative">
           <FadeUp>
             <div className="text-center mb-14">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#c6a15b] mb-3">Why Choose Yashvantè Sorriso</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#c6a15b] mb-3">Why Patients Choose Us</p>
               <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
                 Why Patients Trust<br />Their Smile With Us.
               </h2>
-              <p className="mt-4 text-white/60 max-w-lg mx-auto">Every visit is designed to be comfortable, transparent, and focused on your long-term dental health — not just a quick treatment.</p>
+              <p className="mt-4 text-white/60 max-w-lg mx-auto">Every visit is designed to feel reassuring, transparent, and genuinely helpful, with a focus on long-term dental health rather than quick fixes.</p>
             </div>
           </FadeUp>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -1173,32 +1172,32 @@ function HomePage() {
               {
                 icon: Star,
                 title: "Trusted by Hundreds of Happy Patients",
-                desc: "Our patients choose us because they value honest advice, gentle treatment, and lasting results. Every smile we restore is built on trust, comfort, and personalized care — not unnecessary procedures. Their positive experiences and recommendations are our greatest achievement.",
+                desc: "Patients trust us for honest advice, gentle treatment, and results that feel natural. Every smile we restore is built on comfort, clarity, and care that is tailored to the individual.",
               },
               {
                 icon: CheckCircle,
                 title: "We Explain Everything Before Treatment",
-                desc: "Before starting any procedure, we carefully examine your teeth, explain the problem in simple language, discuss every available treatment option, provide a clear estimate, and answer all your questions. You always know exactly what to expect.",
+                desc: "Before any procedure begins, we explain the problem in simple language, discuss the available options, share a clear estimate, and answer your questions so you know exactly what to expect.",
               },
               {
                 icon: Clock,
                 title: "Convenient Evening & Weekend Appointments",
-                desc: "Busy with work or college? We offer evening appointments and weekend availability so you can receive quality dental care without disrupting your schedule.",
+                desc: "Busy with work or college? Our evening timings make it easier to get quality dental care without disrupting your day.",
               },
               {
                 icon: Sparkles,
                 title: "Comfortable & Gentle Dentistry",
-                desc: "Many people feel nervous about visiting a dentist. We take extra time to ensure every patient feels relaxed, respected, and comfortable. Our gentle approach helps reduce anxiety and makes treatment as painless as possible.",
+                desc: "Many patients feel nervous before treatment. We take extra time to help you feel calm, respected, and comfortable, so the experience feels easier from start to finish.",
               },
               {
                 icon: Shield,
                 title: "Modern Technology & Safe Sterilization",
-                desc: "We use modern dental equipment, digital diagnosis, and strict sterilization protocols to provide accurate treatments in a clean, safe, and hygienic environment for every patient.",
+                desc: "We use modern equipment, digital diagnosis, and strict sterilization standards to deliver accurate treatment in a clean, safe, and hygienic environment.",
               },
               {
                 icon: Award,
                 title: "Complete Dental Care Under One Roof",
-                desc: "From routine checkups and teeth cleaning to root canal treatment, crowns, bridges, implants, aligners, braces, dentures, smile makeovers, and emergency dental care — we provide comprehensive solutions for patients of every age.",
+                desc: "From routine checkups and teeth cleaning to root canal treatment, crowns, bridges, implants, aligners, braces, dentures, smile makeovers, and emergency care, we provide complete dental solutions under one roof.",
               },
             ].map((item, i) => {
               const ItemIcon = item.icon;
@@ -1220,7 +1219,7 @@ function HomePage() {
             <div className="mt-16 text-center max-w-2xl mx-auto">
               <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight font-['Playfair_Display',serif]">Your Smile Deserves Trusted Care.</h3>
               <p className="mt-3 text-white/60 leading-relaxed">
-                Whether you're experiencing tooth pain, looking for preventive care, or dreaming of a confident new smile, we're here to help with honest guidance and gentle treatment.
+                Whether you are dealing with tooth pain, planning preventive care, or hoping for a more confident smile, we are here to guide you with clarity, honesty, and gentle treatment.
               </p>
               <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="#book" className="inline-flex items-center justify-center gap-2 bg-[#c6a15b] text-[#111d33] font-semibold px-7 py-3.5 rounded-full hover:bg-[#d4af5f] transition-all hover:shadow-xl hover:shadow-[#c6a15b]/25 hover:-translate-y-0.5">
@@ -1244,15 +1243,15 @@ function HomePage() {
           <FadeUp>
             <div className="text-center mb-12">
               <p className="text-xs font-bold uppercase tracking-widest text-[#1f3c68] mb-3">Our Clinic</p>
-              <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight">Clean, calm and stress-free.</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight">Clean, calm, and welcoming.</h2>
             </div>
           </FadeUp>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 md:grid-rows-2 gap-4">
             {GALLERY.map((src, i) => (
-              <FadeUp key={i} delay={i * 60} className={i === 0 ? "md:col-span-2 md:row-span-2" : ""}>
-                <div className="rounded-2xl overflow-hidden bg-[#f4efe3] h-full">
-                  <img src={src} alt={`Clinic space ${i + 1}`}
-                    className={`w-full object-cover hover:scale-105 transition-transform duration-700 ${i === 0 ? "h-44 md:h-full md:min-h-[340px]" : "h-44 md:h-52"}`} />
+              <FadeUp key={i} delay={i * 60} className={i === 0 ? "md:col-span-2 md:row-span-2 min-h-0" : "min-h-0"}>
+                <div className={`relative w-full overflow-hidden rounded-2xl ${i === 0 ? "aspect-[4/3] md:aspect-auto md:h-[420px]" : "aspect-[4/3] md:aspect-auto md:h-[204px]"}`}>
+                  <img src={src} alt={`Clinic space ${i + 1}`} loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover object-center" />
                 </div>
               </FadeUp>
             ))}
@@ -1307,7 +1306,7 @@ function HomePage() {
             <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-3">
               Up to 20% Off<br />on All Dental Treatments.
             </h2>
-            <p className="text-white/70 mb-6 text-lg">Offer valid till {OFFER_END_LABEL}. Call or WhatsApp to book your appointment before it ends.</p>
+            <p className="text-white/70 mb-6 text-lg">Offer valid until {OFFER_END_LABEL}. Call or WhatsApp to claim the offer and book your appointment before it ends.</p>
             {offerActive ? (
               <>
                 <p className="text-xs font-bold uppercase tracking-widest text-[#c6a15b] mb-4">Offer ends in</p>
@@ -1340,7 +1339,7 @@ function HomePage() {
         <FadeUp>
           <div className="text-center mb-12">
             <p className="text-xs font-bold uppercase tracking-widest text-[#1f3c68] mb-3">Frequently Asked Questions</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight">Everything you need to know.</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight">Common questions, answered clearly.</h2>
           </div>
         </FadeUp>
         <FadeUp delay={100}>
@@ -1419,14 +1418,14 @@ function HomePage() {
             <FadeUp delay={120}>
               <div id="book" className="scroll-mt-24 bg-[#faf7f0] border border-[rgba(31,60,104,0.1)] rounded-3xl p-8">
                 <h3 className="text-xl font-bold text-[#111d33] mb-1">Send an appointment request</h3>
-                <p className="text-sm text-[#6e6a5e] mb-6">We will confirm soon by call or WhatsApp. The form is optional — you can also Call or WhatsApp directly.</p>
+                <p className="text-sm text-[#6e6a5e] mb-6">Send your details and we will contact you soon by call or WhatsApp. If you prefer, you can also call or message us directly.</p>
                 {submitted ? (
                   <div className="text-center py-12">
                     <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
                       <CheckCircle size={28} className="text-green-500" />
                     </div>
                     <h4 className="text-lg font-bold text-[#111d33] mb-2">Request received!</h4>
-                    <p className="text-sm text-[#6e6a5e]">We will confirm with you shortly by call or WhatsApp.</p>
+                    <p className="text-sm text-[#6e6a5e]">We will get in touch with you shortly by call or WhatsApp.</p>
                   </div>
                 ) : (
                   <form
@@ -1573,7 +1572,7 @@ function HomePage() {
                 <span className="font-bold text-lg font-['Playfair_Display',serif]">Yashvantè <span className="text-[#c6a15b]">Sorriso</span></span>
               </div>
               <p className="text-sm text-white/50 leading-relaxed mb-5">
-                Dr. Ishika Thakur · Annapurna Road, Indore. Soft care, clear advice, evening timings.
+                Dr. Ishika Thakur · Annapurna Road, Indore. Gentle care, clear advice, and convenient evening appointments.
               </p>
               <div className="flex gap-3">
                 <a href={CLINIC.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
