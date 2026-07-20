@@ -956,7 +956,6 @@ function HomePage() {
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-20 right-0 w-[700px] h-[700px] bg-gradient-to-br from-[#1f3c68]/10 to-[#c6a15b]/10 rounded-full blur-3xl translate-x-1/3" />
           <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#c6a15b]/12 to-transparent rounded-full blur-3xl -translate-x-1/3" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1px] h-full bg-gradient-to-b from-transparent via-[#1f3c68]/5 to-transparent" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center py-24">
