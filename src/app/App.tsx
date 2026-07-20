@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { Routes, Route, Link, useParams } from "react-router";
+import { Routes, Route, Link, useParams, useLocation, useNavigationType } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -38,6 +38,62 @@ const OFFER_END_MS = new Date("2026-07-31T23:59:59+05:30").getTime();
 const OFFER_END_LABEL = "31st July 2026";
 
 const GALLERY = [clinic1, clinic4, clinic2, clinic3, clinic5, clinic6];
+
+/* ── Keep scroll position when going back from treatment / smile gallery ── */
+function ScrollManager() {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const positions = useRef<Record<string, number>>({});
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+  }, []);
+
+  // Remember scroll for the current page, and save it when leaving
+  useEffect(() => {
+    const key = location.key;
+    const onScroll = () => {
+      positions.current[key] = window.scrollY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      positions.current[key] = window.scrollY;
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [location.key]);
+
+  useLayoutEffect(() => {
+    const key = location.key;
+
+    if (navigationType === "POP") {
+      const y = positions.current[key] ?? 0;
+      const restore = () => window.scrollTo({ top: y, left: 0, behavior: "auto" });
+      restore();
+      // Re-apply after layout/images settle so it doesn't land mid-page randomly
+      const t1 = window.setTimeout(restore, 50);
+      const t2 = window.setTimeout(restore, 200);
+      return () => {
+        window.clearTimeout(t1);
+        window.clearTimeout(t2);
+      };
+    }
+
+    if (location.hash) {
+      const id = location.hash.slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "auto", block: "start" });
+        return;
+      }
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location.key, location.hash, navigationType]);
+
+  return null;
+}
 
 /* ════════════════════════════════════════════
    HOOKS
@@ -367,7 +423,6 @@ function BeforeAfterCarousel() {
 /* ── Smile Gallery Page ── */
 function SmileGalleryPage() {
   useEffect(() => {
-    window.scrollTo(0, 0);
     document.title = "Smile Gallery — Dr Jain Dental Studio, Indore";
   }, []);
 
@@ -462,7 +517,6 @@ function TreatmentPage() {
   const t = TREATMENTS.find(item => item.id === slug);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     if (t) {
       document.title = `${t.title} — Dr Jain Dental Studio, Indore`;
       trackEvent("treatment_view", { treatment_id: t.id });
@@ -679,6 +733,7 @@ function HomePage() {
   });
 
   useEffect(() => {
+    document.title = "Dr Jain Dental Studio | Dr. Ishika Thakur Dentist in Indore";
     // Clear any leftover scroll lock from a previous stuck video modal
     document.body.style.removeProperty("overflow");
     document.body.style.removeProperty("position");
@@ -1645,10 +1700,13 @@ function HomePage() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/treatments/:slug" element={<TreatmentPage />} />
-      <Route path="/smile-gallery" element={<SmileGalleryPage />} />
-    </Routes>
+    <>
+      <ScrollManager />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/treatments/:slug" element={<TreatmentPage />} />
+        <Route path="/smile-gallery" element={<SmileGalleryPage />} />
+      </Routes>
+    </>
   );
 }
