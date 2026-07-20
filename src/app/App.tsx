@@ -130,41 +130,47 @@ function CountUnit({ value, label }: { value: number; label: string }) {
 }
 
 /* ── Before/After Split — stacked top / bottom ── */
-function BeforeAfterCover({ src, alt, position }: { src: string; alt: string; position: string }) {
+function BeforeAfterSplit({
+  before,
+  after,
+  alt,
+}: {
+  before: string;
+  after: string;
+  alt: string;
+}) {
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      className="absolute left-1/2 top-1/2 block h-full w-full min-h-[112%] min-w-[112%] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover"
-      style={{ objectPosition: position }}
-    />
-  );
-}
-
-function BeforeAfterSplit({ before, after, alt }: { before: string; after: string; alt: string }) {
-  return (
-    <div className="absolute inset-0 grid grid-rows-2 select-none overflow-hidden bg-[#111d33]">
-      {/* Before — top half */}
-      <div className="relative min-h-0 overflow-hidden">
-        <BeforeAfterCover src={before} alt={`${alt} — before`} position="50% 35%" />
-        <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[11px] font-bold tracking-wider text-[#6e6a5e] px-3 py-1.5 rounded-full shadow">BEFORE</div>
+    <div className="absolute inset-0 grid grid-cols-2 select-none overflow-hidden bg-[#111d33]">
+      {/* Before — left */}
+      <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-[#111d33] p-1 sm:p-1.5">
+        <img
+          src={before}
+          alt={`${alt} — before`}
+          loading="lazy"
+          className="block max-h-full max-w-full h-full w-full object-contain object-center"
+        />
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-white/90 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold tracking-wider text-[#6e6a5e] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow">BEFORE</div>
       </div>
 
-      {/* After — bottom half */}
-      <div className="relative min-h-0 -mt-px overflow-hidden">
-        <BeforeAfterCover src={after} alt={`${alt} — after`} position="50% 65%" />
-        <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-[11px] font-bold tracking-wider text-[#1f3c68] px-3 py-1.5 rounded-full shadow">AFTER</div>
+      {/* After — right */}
+      <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-[#111d33] p-1 sm:p-1.5 -ml-px">
+        <img
+          src={after}
+          alt={`${alt} — after`}
+          loading="lazy"
+          className="block max-h-full max-w-full h-full w-full object-contain object-center"
+        />
+        <div className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-white/90 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold tracking-wider text-[#1f3c68] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow">AFTER</div>
       </div>
 
       {/* Center divider */}
-      <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/80 shadow-xl pointer-events-none" />
+      <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/80 shadow-xl pointer-events-none" />
 
       {/* Watermark — Dr. Ishika Thakur */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-2">
-        <img src={logoImg} alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-white/70 shadow-lg opacity-90" />
-        <div className="bg-[#0a1428]/45 backdrop-blur-sm rounded-full px-3.5 py-1 shadow-lg">
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-white/90 whitespace-nowrap font-['Playfair_Display',serif]">Dr. Ishika Thakur</p>
+      <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 pointer-events-none flex items-center gap-2 max-w-[calc(100%-1.5rem)]">
+        <img src={logoImg} alt="" className="w-7 h-7 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-white/70 shadow-lg opacity-90 shrink-0" />
+        <div className="bg-[#0a1428]/45 backdrop-blur-sm rounded-full px-2.5 sm:px-3.5 py-0.5 sm:py-1 shadow-lg">
+          <p className="text-[9px] sm:text-[11px] font-semibold tracking-[0.14em] text-white/90 whitespace-nowrap font-['Playfair_Display',serif]">Dr. Ishika Thakur</p>
         </div>
       </div>
     </div>
@@ -281,7 +287,7 @@ function BeforeAfterCarousel() {
               <div className={`bg-white rounded-[28px] border border-[rgba(31,60,104,0.1)] shadow-2xl shadow-[#1f3c68]/10 overflow-hidden transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
                 <div className="grid lg:grid-cols-[1.55fr_1fr]">
                   {/* Before/After column */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-auto lg:min-h-[380px]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2] lg:aspect-auto lg:min-h-[400px]">
                     <BeforeAfterSplit before={c.before} after={c.after} alt={c.treatment} />
                   </div>
 
@@ -371,7 +377,12 @@ function SmileGalleryPage() {
       {/* Top bar */}
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[rgba(31,60,104,0.08)]">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
+            aria-label="Go to homepage"
+          >
             <img src={logoImg} alt="Yashvantè Sorriso logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
             <span className="font-bold tracking-tight font-['Playfair_Display',serif]">Yashvantè <span className="text-[#b8933f]">Sorriso</span></span>
           </Link>
@@ -396,7 +407,7 @@ function SmileGalleryPage() {
           {BEFORE_AFTER_CASES.map((c, i) => (
             <FadeUp key={c.id} delay={i * 80}>
               <div className="group h-full bg-white rounded-[24px] border border-[rgba(31,60,104,0.1)] shadow-lg shadow-[#1f3c68]/5 overflow-hidden hover:shadow-2xl hover:shadow-[#1f3c68]/10 hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2]">
                   <BeforeAfterSplit before={c.before} after={c.after} alt={c.treatment} />
                 </div>
                 <div className="p-6 text-center">
@@ -716,6 +727,18 @@ function HomePage() {
     requestAnimationFrame(() => window.scrollTo(0, scrollY));
   };
 
+  const goHome = () => {
+    setMenuOpen(false);
+    if (slug || selectedTreatment) {
+      setSelectedTreatment(null);
+      navigate("/", { preventScrollReset: true });
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, "", "/");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const toggleAllTreatments = () => {
     setShowAllTreatments(prev => {
       if (prev) scrollToTreatmentsToggleRef.current = true;
@@ -782,13 +805,18 @@ function HomePage() {
       {/* ════ NAV ════ */}
       <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${scrolled ? "bg-white/80 backdrop-blur-xl shadow-sm border-b border-[rgba(31,60,104,0.08)]" : "bg-transparent"}`}>
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={goHome}
+            className="flex items-center gap-2.5 text-left hover:opacity-80 transition-opacity"
+            aria-label="Go to homepage"
+          >
             <img src={logoImg} alt="Yashvantè Sorriso logo"
               className="w-10 h-10 rounded-full object-cover ring-1 ring-[#c6a15b]/50 shadow-sm" />
             <span className="font-bold text-[#111d33] tracking-tight text-lg font-['Playfair_Display',serif]">
               Yashvantè <span className="text-[#c6a15b]">Sorriso</span>
             </span>
-          </div>
+          </button>
           <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {[
               { label: "Services", href: "#services" },
