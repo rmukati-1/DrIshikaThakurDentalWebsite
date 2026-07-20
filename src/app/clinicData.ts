@@ -135,7 +135,7 @@ export const TREATMENTS: Treatment[] = [
     icon: WhiteningIcon,
     title: "Teeth Whitening",
     tagline: "Remove tea, coffee and other stains for a brighter smile.",
-    heroImage: "https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?w=1200&h=700&fit=crop&auto=format",
+    heroImage: IMG.whitening,
     desc: "Professional in-clinic whitening that gently lifts yellow stains. Most people notice a clear difference in one visit.",
     longDesc:
       "Tea, coffee and everyday stains are common in Indore. We use a safe clinic bleaching gel and special light to soften stains inside the enamel. Results are stronger than home whitening strips, and you can go home the same day. We protect your gums throughout so the treatment stays gentle and controlled.",
@@ -179,7 +179,7 @@ export const TREATMENTS: Treatment[] = [
     icon: ImplantIcon,
     title: "Dental Implants",
     tagline: "A lasting replacement for a broken or missing tooth.",
-    heroImage: "https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=1200&h=700&fit=crop&auto=format",
+    heroImage: IMG.surgery,
     desc: "A titanium post is placed in the jawbone and topped with a natural-looking crown. Nearby healthy teeth do not need to be cut, unlike a bridge.",
     longDesc:
       "If a tooth is broken or missing, an implant is one of the strongest long-term options. A medical-grade titanium post is placed in the bone and joins with it over time. A custom crown is then fixed on top — it looks and feels like your own tooth for chewing. You do not remove it like a denture, and neighbouring healthy teeth stay untouched.",
@@ -224,7 +224,7 @@ export const TREATMENTS: Treatment[] = [
     icon: AlignerIcon,
     title: "Invisible Aligners",
     tagline: "Straighten crooked teeth without metal braces showing.",
-    heroImage: "https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?w=1200&h=700&fit=crop&auto=format",
+    heroImage: IMG.aligner,
     desc: "Clear trays that gently move teeth into place. You can remove them while eating.",
     longDesc:
       "Clear aligners are almost invisible — comfortable for office, college or functions. Each tray moves the teeth a little. You can remove them for eating, brushing and flossing, so food restrictions are fewer. Progress is checked at regular visits. Many people in Indore choose this for mild crowding, gaps and bite issues.",
@@ -268,7 +268,7 @@ export const TREATMENTS: Treatment[] = [
     icon: VeneerIcon,
     title: "Porcelain Veneers",
     tagline: "Improve shape, colour and small gaps in a few visits.",
-    heroImage: "https://images.unsplash.com/photo-1655807946138-811bb2340d34?w=1200&h=700&fit=crop&auto=format",
+    heroImage: IMG.veneer,
     desc: "A thin ceramic shell is bonded to the front of the tooth. Colour, chips and gaps can all improve.",
     longDesc:
       "Veneers suit people who need more than whitening alone — chips, uneven shape, dark stains or small gaps. A thin porcelain shell is carefully bonded to the tooth. It has a natural enamel-like shine and resists stains. Many patients in Indore choose this before a wedding or important event. We show a smile design first, then begin treatment.",
@@ -312,7 +312,7 @@ export const TREATMENTS: Treatment[] = [
     icon: GumIcon,
     title: "Gum Contouring",
     tagline: "Balance a gummy or uneven smile with laser care.",
-    heroImage: "https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?w=1200&h=700&fit=crop&auto=format",
+    heroImage: IMG.laser,
     desc: "If too much gum shows or the gum line looks uneven, we gently reshape it with a soft-tissue laser.",
     longDesc:
       "Some people show more gum when they smile (gummy smile), or the left and right gum lines do not match. A soft-tissue laser carefully removes excess gum. There are usually no stitches, less bleeding, and most people return to normal activity the same day. It is often combined with whitening or veneers for a balanced smile.",
@@ -489,7 +489,7 @@ export const TREATMENTS: Treatment[] = [
     icon: OrthoIcon,
     title: "Orthodontic Treatment",
     tagline: "Straighten crowded or protruding teeth with braces or clear options.",
-    heroImage: "https://images.unsplash.com/photo-1598531228433-d9f0cb960816?w=1200&h=700&fit=crop&auto=format",
+    heroImage: IMG.braces,
     desc: "Metal or ceramic braces (and clear aligners when suitable) gently move teeth into a healthier, more confident bite.",
     longDesc:
       "Crooked, crowded or protruding teeth are not only about looks — they can make cleaning harder and affect bite. Orthodontic treatment uses braces or clear aligners to move teeth step by step. We assess age, bite and lifestyle first, then suggest metal braces, ceramic braces or invisible aligners. Regular check visits keep progress on track. After treatment, retainers help hold the new smile.",
@@ -533,7 +533,7 @@ export const TREATMENTS: Treatment[] = [
     icon: FamilyIcon,
     title: "General & Family Dentistry",
     tagline: "Pain relief, cleaning, fillings and checkups for the whole family.",
-    heroImage: "https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=700&h=500&fit=crop&auto=format",
+    heroImage: IMG.consult,
     desc: "Regular cleaning, cavity fillings and checkup offers — for kids to elders.",
     longDesc:
       "We begin with a proper checkup and, when needed, an X-ray so you understand the problem clearly before treatment starts. Scaling and polishing help reduce buildup, stains, and bad breath, while early cavities can often be treated with a simple filling. If you have pain or sensitivity, we first find the cause and then recommend the most suitable treatment. The clinic is clean, welcoming, and designed to make every visit feel comfortable.",

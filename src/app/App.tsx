@@ -459,7 +459,6 @@ function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
 function TreatmentPage() {
   const { slug } = useParams<{ slug: string }>();
   const [tab, setTab] = useState<"overview" | "process" | "faq">("overview");
-  const [heroLoaded, setHeroLoaded] = useState(false);
   const t = TREATMENTS.find(item => item.id === slug);
 
   useEffect(() => {
@@ -474,7 +473,6 @@ function TreatmentPage() {
 
   useEffect(() => {
     setTab("overview");
-    setHeroLoaded(false);
   }, [slug]);
 
   if (!t) {
@@ -510,8 +508,11 @@ function TreatmentPage() {
 
       {/* Hero */}
       <section className={`relative h-64 md:h-80 bg-gradient-to-br ${t.color}`}>
-        <img src={t.heroImage} alt={t.title} onLoad={() => setHeroLoaded(true)}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${heroLoaded ? "opacity-100" : "opacity-0"}`} />
+        <img
+          src={t.heroImage}
+          alt={t.title}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a1428]/75 via-[#0a1428]/25 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 px-6 pb-8">
           <div className="max-w-4xl mx-auto">
