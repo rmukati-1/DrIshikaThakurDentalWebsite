@@ -1102,7 +1102,7 @@ function HomePage() {
                 "Dental Checkup", "Teeth Cleaning", "Tooth Fillings", "Root Canal Treatment",
                 "Dental Crowns", "Dental Bridges", "Dental Implants", "Invisible Aligners",
                 "Braces", "Teeth Whitening", "Dentures", "Smile Makeover",
-                "Laser Gum Care", "Children's Dentistry", "Emergency Dental Care",
+                "Laser Gum Care", "Emergency Dental Care",
               ].map(tag => (
                 <span key={tag} className="text-xs font-semibold text-[#1f3c68] bg-[#f4efe3] border border-[rgba(31,60,104,0.2)] px-3 py-1.5 rounded-full">{tag}</span>
               ))}
