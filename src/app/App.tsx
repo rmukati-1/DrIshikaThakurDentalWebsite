@@ -1188,12 +1188,12 @@ function HomePage() {
       {/* ════ DOCTOR ════ */}
       <section id="about" className="py-28 max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-center">
-          <FadeUp className="relative">
+          <FadeUp className="relative mb-10">
             <div className="rounded-3xl overflow-hidden bg-white shadow-2xl shadow-[#1f3c68]/10">
               <img src={doctorImg}
-                alt="Dr. Ishika Thakur" className="w-full h-auto object-cover object-center" />
+                alt="Dr. Ishika Thakur" className="w-full h-[520px] sm:h-[540px] md:h-[580px] object-cover object-top" />
             </div>
-            <div className="absolute -bottom-6 right-4 md:-right-6 bg-white rounded-2xl p-4 shadow-xl border border-[rgba(31,60,104,0.1)] max-w-[220px]">
+            <div className="absolute -bottom-6 right-3 sm:right-4 md:-right-6 bg-white rounded-2xl p-3 sm:p-4 shadow-xl border border-[rgba(31,60,104,0.1)] max-w-[160px] sm:max-w-[220px]">
               <div className="flex items-center gap-2 mb-2">
                 <Award size={14} className="text-[#1f3c68]" />
                 <span className="text-xs font-bold text-[#111d33]">Quick Facts</span>
