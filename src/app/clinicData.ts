@@ -121,7 +121,7 @@ export const CLINIC = {
   hoursShort: "Mon–Sat 4:00 pm – 9:30 pm · Sun by appointment",
   hoursDetail: "Monday to Saturday · 4:00 pm – 9:30 pm · Sunday by appointment",
   rating: "5.0",
-  reviewCount: 24,
+  reviewCount: 32,
   instagram: "https://www.instagram.com/happyrootsdentistry_by_y.i_/",
   waMessage:
     "Hello! I would like to book a dental appointment with Dr Ishika Thakur, Indore. Please contact me shortly.",
@@ -574,35 +574,35 @@ export const TREATMENTS: Treatment[] = [
   },
 ];
 
-// Actual reviews from the clinic's Google Business profile (5.0 rating, 24 reviews)
+// Actual reviews from the clinic's Google Business profile (5.0 rating, 32 reviews)
 export const REVIEWS = [
   {
     name: "Sakshi Choudhary",
-    text: "I had an excellent experience at this dental clinic. The doctor was highly professional, explained every step of the treatment clearly, and made me feel comfortable throughout the procedure. I'm very happy with the results.",
+    text: "I had an excellent experience at this dental clinic. The doctor was highly professional, explained every step of the treatment clearly, and made me feel comfortable throughout the procedure. I'm very happy with the results and would highly recommend this clinic to anyone looking for quality dental care.",
     rating: 5,
     date: "Google Review",
     avatar: "https://ui-avatars.com/api/?name=Sakshi+Choudhary&background=1f3c68&color=f4efe3&bold=true",
   },
   {
     name: "Piyush Yadav",
-    text: "I had my tooth extraction done at this clinic, and the experience was excellent. Dr. Ishika Thakur is extremely skilled, kind, and professional. She made the entire procedure smooth and comfortable.",
+    text: "I had my tooth extraction done at this clinic, and the experience was excellent. Dr. Ishika Thakur is extremely skilled, kind, and professional. She made the entire procedure smooth and comfortable, and I didn't feel any pain during the treatment.",
     rating: 5,
     date: "Google Review",
     avatar: "https://ui-avatars.com/api/?name=Piyush+Yadav&background=1f3c68&color=f4efe3&bold=true",
   },
   {
-    name: "Isha Panwar",
-    text: "Got my RCT done by Dr. Ishika Thakur. She was very patient and made sure I was comfortable throughout the procedure. The treatment was smooth, and I'm satisfied with the results. Highly recommended.",
+    name: "Arjun Choudhary",
+    text: "I have got my teeth whitening done here. I'm satisfied with the results and my smile looks so perfect after the whitening. Ma'am is well skilled and I felt very comfortable throughout the whole treatment. Thank you so much — I recommend everyone to get the best dental treatment in Indore.",
     rating: 5,
     date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Isha+Panwar&background=1f3c68&color=f4efe3&bold=true",
+    avatar: "https://ui-avatars.com/api/?name=Arjun+Choudhary&background=1f3c68&color=f4efe3&bold=true",
   },
   {
-    name: "Akil Patidar",
-    text: "Had a great experience with my treatment at this clinic. Dr. Ishika was patient, gentle, and made me feel comfortable throughout. The clinic is clean, and the staff is polite and helpful. Highly recommended!",
+    name: "Smeeth Bhansali",
+    text: "Had a great experience with the dentist Dr Ishika Thakur. The treatment was excellent, and the dentist did a really good job. Very professional, gentle, and caring. Highly recommended!",
     rating: 5,
     date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Akil+Patidar&background=1f3c68&color=f4efe3&bold=true",
+    avatar: "https://ui-avatars.com/api/?name=Smeeth+Bhansali&background=1f3c68&color=f4efe3&bold=true",
   },
   {
     name: "Surbhi Jain",
@@ -612,25 +612,25 @@ export const REVIEWS = [
     avatar: "https://ui-avatars.com/api/?name=Surbhi+Jain&background=1f3c68&color=f4efe3&bold=true",
   },
   {
-    name: "Garima Bhargava",
-    text: "Had my teeth cleaned here, and the whole process was quick and comfortable. The doctor explained how to take better care of my teeth without trying to sell unnecessary treatments.",
+    name: "Mamta Bhargava",
+    text: "I went to her clinic — the staff was very sweet, the clinic was very clean, and the doctor explained everything clearly about the problem. It was a professional experience.",
     rating: 5,
     date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Garima+Bhargava&background=1f3c68&color=f4efe3&bold=true",
+    avatar: "https://ui-avatars.com/api/?name=Mamta+Bhargava&background=1f3c68&color=f4efe3&bold=true",
   },
   {
-    name: "Shrikant Jain",
-    text: "Best clinic for RCT and tooth extraction. Supportive staff and doctors. Must visit if you have any teeth-related problems.",
+    name: "Rishikesh Mukati",
+    text: "I recently got my teeth whitening treatment here. Dr Ishika Thakur explained the entire procedure clearly and made sure I was comfortable throughout the treatment.",
     rating: 5,
     date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Shrikant+Jain&background=1f3c68&color=f4efe3&bold=true",
+    avatar: "https://ui-avatars.com/api/?name=Rishikesh+Mukati&background=1f3c68&color=f4efe3&bold=true",
   },
   {
-    name: "Nitesh Bhatt",
-    text: "Dr. Ishika has good expertise and was able to cater to my needs. A good dentist in Indore.",
+    name: "Divyansh Shukla",
+    text: "Got my teeth cleaned recently here. It was painless and the whole experience was mesmerising.",
     rating: 5,
     date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Nitesh+Bhatt&background=1f3c68&color=f4efe3&bold=true",
+    avatar: "https://ui-avatars.com/api/?name=Divyansh+Shukla&background=1f3c68&color=f4efe3&bold=true",
   },
 ];
 
@@ -717,7 +717,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
 
 export const STATS = [
   { label: "Google Rating", value: 5, suffix: ".0" },
-  { label: "5-Star Reviews", value: 24, suffix: "+" },
+  { label: "5-Star Reviews", value: 32, suffix: "+" },
   { label: "Total Cases", value: 250, suffix: "+" },
   { label: "Years of Excellence", value: 2, suffix: "+" },
 ];

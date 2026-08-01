@@ -11,6 +11,9 @@ import {
 } from "lucide-react";
 import logoImg from "../assets/logo.png";
 import heroClinicImg from "../assets/hero-clinic-treatment.jpg";
+import heroScalingImg from "../assets/hero-scaling.png";
+import heroRctImg from "../assets/hero-rct.png";
+import heroSmileImg from "../assets/hero-smile.png";
 import doctorImg from "../assets/doctor.jpg";
 import clinic1 from "../assets/clinic/clinic-1.jpg";
 import clinic2 from "../assets/clinic/clinic-2.jpg";
@@ -38,6 +41,13 @@ const OFFER_END_MS = new Date("2026-07-31T23:59:59+05:30").getTime();
 const OFFER_END_LABEL = "31st July 2026";
 
 const GALLERY = [clinic1, clinic4, clinic2, clinic3, clinic5, clinic6];
+
+const HERO_SLIDES = [
+  { src: heroScalingImg, treatment: "Scaling and polishing", alt: "Dr. Ishika Thakur performing scaling and polishing" },
+  { src: heroClinicImg, treatment: "Extraction", alt: "Dr. Ishika Thakur performing a tooth extraction" },
+  { src: heroSmileImg, treatment: "RCT and Smile Designing", alt: "Dr. Ishika Thakur performing RCT and smile designing" },
+  { src: heroRctImg, treatment: "Filling", alt: "Dr. Ishika Thakur performing a dental filling" },
+];
 
 /* ── Keep scroll position when going back from treatment / smile gallery ── */
 function ScrollManager() {
@@ -715,6 +725,7 @@ function HomePage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [activeReview, setActiveReview] = useState(0);
+  const [heroSlide, setHeroSlide] = useState(0);
   const [google, setGoogle] = useState<GoogleReviewData>(REVIEW_FALLBACK);
   const countdown = useCountdown(OFFER_END_MS);
   const offerActive = countdown.d + countdown.h + countdown.m + countdown.s > 0;
@@ -754,6 +765,11 @@ function HomePage() {
     const id = setInterval(() => setActiveReview(r => (r + 1) % google.reviews.length), 4000);
     return () => clearInterval(id);
   }, [google.reviews.length]);
+
+  useEffect(() => {
+    const id = setInterval(() => setHeroSlide(i => (i + 1) % HERO_SLIDES.length), 2500);
+    return () => clearInterval(id);
+  }, []);
 
   // Pull the live rating, review count and latest reviews from Google
   useEffect(() => {
@@ -1025,9 +1041,17 @@ function HomePage() {
 
           <FadeUp delay={100} className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-[#1f3c68]/15 bg-[#f4efe3]">
-              <img src={heroClinicImg}
-                alt="Dr. Ishika Thakur treating a patient at Yashvantè Sorriso clinic" className="w-full object-cover object-[center_35%] h-[520px] md:h-[600px]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111d33]/20 to-transparent" />
+              {HERO_SLIDES.map((slide, i) => (
+                <img
+                  key={slide.treatment}
+                  src={slide.src}
+                  alt={slide.alt}
+                  className={`w-full object-cover object-[center_35%] h-[520px] md:h-[600px] transition-opacity duration-700 ${
+                    i === 0 ? "" : "absolute inset-0"
+                  } ${i === heroSlide ? "opacity-100" : "opacity-0"}`}
+                />
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111d33]/20 to-transparent pointer-events-none" />
             </div>
             {/* floating cards */}
             <div className="absolute -left-6 top-1/4 bg-white/90 backdrop-blur-xl rounded-2xl px-4 py-3 shadow-xl border border-[rgba(31,60,104,0.1)]" style={{ animation: "fadeIn 0.8s ease 0.6s both" }}>
@@ -1037,7 +1061,9 @@ function HomePage() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-[#111d33]">Treatment</p>
-                  <p className="text-[10px] text-[#6e6a5e]">RCT</p>
+                  <p className="text-[10px] text-[#6e6a5e] transition-opacity duration-500" key={HERO_SLIDES[heroSlide].treatment}>
+                    {HERO_SLIDES[heroSlide].treatment}
+                  </p>
                 </div>
               </div>
             </div>
