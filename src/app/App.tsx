@@ -36,9 +36,9 @@ import {
 
 const PHONE = CLINIC.phone;
 const PHONE_DISPLAY = CLINIC.phoneDisplay;
-/** Offer ends at midnight IST on 31 July 2026 */
-const OFFER_END_MS = new Date("2026-07-31T23:59:59+05:30").getTime();
-const OFFER_END_LABEL = "31st July 2026";
+/** Offer ends at midnight IST on 31 August 2026 */
+const OFFER_END_MS = new Date("2026-08-31T23:59:59+05:30").getTime();
+const OFFER_END_LABEL = "31st August 2026";
 
 const GALLERY = [clinic1, clinic4, clinic2, clinic3, clinic5, clinic6];
 
@@ -1191,7 +1191,7 @@ function HomePage() {
           <FadeUp className="relative">
             <div className="rounded-3xl overflow-hidden bg-white shadow-2xl shadow-[#1f3c68]/10">
               <img src={doctorImg}
-                alt="Dr. Ishika Thakur" className="w-full h-[500px] md:h-[560px] object-cover object-top" />
+                alt="Dr. Ishika Thakur" className="w-full h-auto object-cover object-center" />
             </div>
             <div className="absolute -bottom-6 right-4 md:-right-6 bg-white rounded-2xl p-4 shadow-xl border border-[rgba(31,60,104,0.1)] max-w-[220px]">
               <div className="flex items-center gap-2 mb-2">
