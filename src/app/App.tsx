@@ -1010,16 +1010,29 @@ function HomePage() {
               </ul>
             </FadeUp>
             <FadeUp delay={240}>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a href={`tel:${PHONE}`} className="group inline-flex items-center justify-center gap-2 bg-[#1f3c68] text-white font-semibold px-7 py-3.5 rounded-full hover:bg-[#152c50] transition-all hover:shadow-xl hover:shadow-[#1f3c68]/30 hover:-translate-y-0.5">
-                  <Phone size={16} /> Call
-                </a>
-                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-semibold px-7 py-3.5 rounded-full hover:bg-[#1ea855] transition-all hover:shadow-xl hover:shadow-[#25D366]/30 hover:-translate-y-0.5">
-                  <MessageCircle size={16} /> Chat on WhatsApp
-                </a>
-                <a href="#book" className="group inline-flex items-center justify-center gap-2 bg-white text-[#111d33] font-semibold px-7 py-3.5 rounded-full border border-[rgba(31,60,104,0.15)] hover:border-[#1f3c68]/40 hover:-translate-y-0.5 transition-all">
-                  <Calendar size={16} className="text-[#1f3c68]" /> Request an Appointment
-                </a>
+              <div className="flex flex-col gap-3 max-w-xl">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a href={`tel:${PHONE}`} className="group inline-flex items-center justify-center gap-2 bg-[#1f3c68] text-white font-semibold px-7 py-3.5 rounded-full hover:bg-[#152c50] transition-all hover:shadow-xl hover:shadow-[#1f3c68]/30 hover:-translate-y-0.5">
+                    <Phone size={16} /> Call
+                  </a>
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-semibold px-7 py-3.5 rounded-full hover:bg-[#1ea855] transition-all hover:shadow-xl hover:shadow-[#25D366]/30 hover:-translate-y-0.5">
+                    <MessageCircle size={16} /> Chat on WhatsApp
+                  </a>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a href="#book" className="group inline-flex items-center justify-center gap-2 bg-white text-[#111d33] font-semibold px-7 py-3.5 rounded-full border border-[rgba(31,60,104,0.15)] hover:border-[#1f3c68]/40 hover:-translate-y-0.5 transition-all">
+                    <Calendar size={16} className="text-[#1f3c68]" /> Request an Appointment
+                  </a>
+                  <Link
+                    to="/smile-gallery"
+                    onClick={() => trackEvent("smile_gallery_open", { from: "hero" })}
+                    className="group inline-flex items-center justify-center gap-2 bg-[#f4efe3] text-[#111d33] font-semibold px-7 py-3.5 rounded-full border border-[#c6a15b]/45 hover:bg-[#c6a15b] hover:border-[#c6a15b] hover:shadow-xl hover:shadow-[#c6a15b]/25 hover:-translate-y-0.5 transition-all"
+                  >
+                    <Sparkles size={16} className="text-[#b8933f] group-hover:text-[#111d33] transition-colors" />
+                    Smile Gallery
+                    <ArrowRight size={16} className="text-[#b8933f] group-hover:text-[#111d33] group-hover:translate-x-1 transition-all" />
+                  </Link>
+                </div>
               </div>
             </FadeUp>
             <FadeUp delay={320}>

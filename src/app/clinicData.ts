@@ -30,16 +30,24 @@ export interface Treatment {
    Assigned per step so the visual always matches the description. */
 import caseScalingBefore from "../assets/cases/scaling-before.jpg";
 import caseScalingAfter from "../assets/cases/scaling-after.jpg";
+import caseScaling2Before from "../assets/cases/scaling2-before.jpg";
+import caseScaling2After from "../assets/cases/scaling2-after.jpg";
 import caseSmileBefore from "../assets/cases/smile-before.jpg";
 import caseSmileAfter from "../assets/cases/smile-after.jpg";
 import caseDentureBefore from "../assets/cases/denture-before.jpg";
 import caseDentureAfter from "../assets/cases/denture-after.jpg";
 import caseDenture2Before from "../assets/cases/denture2-before.jpg";
 import caseDenture2After from "../assets/cases/denture2-after.jpg";
+import caseWhiteningBefore from "../assets/cases/whitening-before.jpg";
+import caseWhiteningAfter from "../assets/cases/whitening-after.jpg";
+import caseWhiteningTestimonialVideo from "../assets/cases/whitening-testimonial.mp4";
+import caseWhiteningVideoThumb from "../assets/cases/whitening-video-thumb.jpg";
 import case1TestimonialVideo from "../assets/cases/case1-testimonial-v2.mp4";
 import case1VideoThumb from "../assets/cases/case1-video-thumb.jpg";
 import case2TestimonialVideo from "../assets/cases/case2-testimonial.mp4";
 import case2VideoThumb from "../assets/cases/case2-video-thumb.jpg";
+import caseScalingTestimonialVideo from "../assets/cases/scaling-testimonial.mp4";
+import caseScalingVideoThumb from "../assets/cases/scaling-video-thumb.jpg";
 import artConsult from "../assets/art/step-consult.jpg";
 import artXray from "../assets/art/step-xray.jpg";
 import artXrayPano from "../assets/art/step-xraypano.jpg";
@@ -658,6 +666,21 @@ export interface BeforeAfterCase {
 
 export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
   {
+    id: "whitening-case",
+    treatment: "Teeth Whitening",
+    patient: "Male Patient",
+    duration: "1 visit",
+    longevity: "1–2 years",
+    note: "Fluorosis stains lightened from shade C3 to B1 — a brighter, more confident smile in a single sitting.",
+    story: "This male patient came in with yellow-brown fluorosis stains that made him hesitate to smile. After professional teeth whitening, his shade improved from C3 to B1. Hear his story in the testimonial — he left with a noticeably brighter, more confident smile.",
+    before: caseWhiteningBefore,
+    after: caseWhiteningAfter,
+    videoId: "whitening-testimonial",
+    videoSrc: caseWhiteningTestimonialVideo,
+    videoThumb: caseWhiteningVideoThumb,
+    videoLabel: "Hear his whitening story",
+  },
+  {
     id: "smile-design-case",
     treatment: "RCT + Smile Designing",
     patient: "Female Patient",
@@ -686,6 +709,21 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     videoSrc: case2TestimonialVideo,
     videoThumb: case2VideoThumb,
     videoLabel: "Hear his story after treatment",
+  },
+  {
+    id: "scaling-case-2",
+    treatment: "Scaling + Polishing",
+    patient: "Male Patient",
+    duration: "1 visit",
+    longevity: "6+ months",
+    note: "Heavy stains and tartar buildup removed in a single sitting — clean, smooth teeth and healthier gums.",
+    story: "This male patient came in with heavy stains and tartar along the gum line. After scaling and polishing, the deposits were cleared and his teeth looked noticeably cleaner and brighter. Hear his story in the testimonial.",
+    before: caseScaling2Before,
+    after: caseScaling2After,
+    videoId: "scaling-testimonial",
+    videoSrc: caseScalingTestimonialVideo,
+    videoThumb: caseScalingVideoThumb,
+    videoLabel: "Hear his scaling story",
   },
   {
     id: "denture-case",
