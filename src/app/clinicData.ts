@@ -129,7 +129,9 @@ export const CLINIC = {
   hoursShort: "Mon–Sat 4:00 pm – 9:30 pm · Sun by appointment",
   hoursDetail: "Monday to Saturday · 4:00 pm – 9:30 pm · Sunday by appointment",
   rating: "5.0",
-  reviewCount: 32,
+  reviewCount: 41,
+  googleReviewsUrl:
+    "https://www.google.com/search?q=dr+ishika+thakur&hl=en&gl=in#lrd=0x3962fd8c4f17c751:0xcb7eb992574fed3b,1",
   instagram: "https://www.instagram.com/happyrootsdentistry_by_y.i_/",
   waMessage:
     "Hello! I would like to book a dental appointment with Dr Ishika Thakur, Indore. Please contact me shortly.",
@@ -582,8 +584,50 @@ export const TREATMENTS: Treatment[] = [
   },
 ];
 
-// Actual reviews from the clinic's Google Business profile (5.0 rating, 32 reviews)
+// Actual reviews from the clinic's Google Business profile (5.0 rating, 41 reviews)
 export const REVIEWS = [
+  {
+    name: "Saikat Mitra",
+    text: "Exceptional experience and outstanding results! I recently visited the clinic for teeth whitening/bleaching, which was completed in two sittings, and I couldn't be happier with the results. My teeth are visibly several shades brighter and look completely natural. What truly stands out is the doctor's warm, welcoming, and friendly nature. The clinic is hygienic, the procedure was smooth and comfortable, and the entire staff makes you feel at ease. If you are looking for genuine care and top-notch dental work, I highly recommend visiting this clinic.",
+    rating: 5,
+    date: "Google Review",
+    avatar: "https://ui-avatars.com/api/?name=Saikat+Mitra&background=1f3c68&color=f4efe3&bold=true",
+  },
+  {
+    name: "Aakash Chouhan",
+    text: "A great emerging dental clinic near Annapurna! I visited for teeth cleaning and Dr. Ishika was very friendly and professional. The treatment was smooth and she even did the scaling without any extra charges. Clean clinic, reasonable pricing and excellent care. Highly recommended!",
+    rating: 5,
+    date: "Google Review",
+    avatar: "https://ui-avatars.com/api/?name=Aakash+Chouhan&background=1f3c68&color=f4efe3&bold=true",
+  },
+  {
+    name: "Citronics 2K24",
+    text: "We had the pleasure of collaborating with Dr. Ishika Thakur for a dental camp at CDGI. She conducted dental check-ups for our faculty members and guided students on maintaining good oral hygiene and healthy teeth. Thanks Dr. Ishika for your valuable time, guidance and contribution towards promoting better dental health among our college community. Highly recommended!",
+    rating: 5,
+    date: "Google Review",
+    avatar: "https://ui-avatars.com/api/?name=Citronics+2K24&background=1f3c68&color=f4efe3&bold=true",
+  },
+  {
+    name: "Animesh Thakur",
+    text: "Really good experience with Dr. Ishika Thakur. She is very polite, friendly, and makes you feel comfortable throughout the treatment. The clinic is clean and well maintained, and the care provided was excellent. Highly recommended!",
+    rating: 5,
+    date: "Google Review",
+    avatar: "https://ui-avatars.com/api/?name=Animesh+Thakur&background=1f3c68&color=f4efe3&bold=true",
+  },
+  {
+    name: "Avinash Sharma",
+    text: "Got my tooth filling done by Dr. Ishika Thakur and the entire process was quick and comfortable. She was very patient and made sure I understood everything before starting. Really happy with the treatment.",
+    rating: 5,
+    date: "Google Review",
+    avatar: "https://ui-avatars.com/api/?name=Avinash+Sharma&background=1f3c68&color=f4efe3&bold=true",
+  },
+  {
+    name: "Dakshay Batra",
+    text: "I recently visited Dr. Ishika Thakur for my dental treatment, and I had a great experience. I got my root canal treatment (RCT) and crown done, and the entire procedure was smooth and virtually painless. I'm very happy with the treatment and would highly recommend Dr. Ishika Thakur to anyone looking for a skilled and trustworthy dentist.",
+    rating: 5,
+    date: "Google Review",
+    avatar: "https://ui-avatars.com/api/?name=Dakshay+Batra&background=1f3c68&color=f4efe3&bold=true",
+  },
   {
     name: "Sakshi Choudhary",
     text: "I had an excellent experience at this dental clinic. The doctor was highly professional, explained every step of the treatment clearly, and made me feel comfortable throughout the procedure. I'm very happy with the results and would highly recommend this clinic to anyone looking for quality dental care.",
@@ -593,52 +637,10 @@ export const REVIEWS = [
   },
   {
     name: "Piyush Yadav",
-    text: "I had my tooth extraction done at this clinic, and the experience was excellent. Dr. Ishika Thakur is extremely skilled, kind, and professional. She made the entire procedure smooth and comfortable, and I didn't feel any pain during the treatment.",
+    text: "I had my tooth extraction done at this clinic, and the experience was excellent. Dr. Ishika Thakur is extremely skilled, kind, and professional. She made the entire procedure smooth and comfortable, and I didn't feel any pain during the extraction. The staff was also friendly, and the clinic was clean and well-maintained. I highly recommend this clinic to anyone looking for the best dental treatment experience in Indore.",
     rating: 5,
     date: "Google Review",
     avatar: "https://ui-avatars.com/api/?name=Piyush+Yadav&background=1f3c68&color=f4efe3&bold=true",
-  },
-  {
-    name: "Arjun Choudhary",
-    text: "I have got my teeth whitening done here. I'm satisfied with the results and my smile looks so perfect after the whitening. Ma'am is well skilled and I felt very comfortable throughout the whole treatment. Thank you so much — I recommend everyone to get the best dental treatment in Indore.",
-    rating: 5,
-    date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Arjun+Choudhary&background=1f3c68&color=f4efe3&bold=true",
-  },
-  {
-    name: "Smeeth Bhansali",
-    text: "Had a great experience with the dentist Dr Ishika Thakur. The treatment was excellent, and the dentist did a really good job. Very professional, gentle, and caring. Highly recommended!",
-    rating: 5,
-    date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Smeeth+Bhansali&background=1f3c68&color=f4efe3&bold=true",
-  },
-  {
-    name: "Surbhi Jain",
-    text: "Dr. Ishika did my RCT and placed the crown with great care. The crown fits perfectly and the entire treatment was smooth and comfortable.",
-    rating: 5,
-    date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Surbhi+Jain&background=1f3c68&color=f4efe3&bold=true",
-  },
-  {
-    name: "Mamta Bhargava",
-    text: "I went to her clinic — the staff was very sweet, the clinic was very clean, and the doctor explained everything clearly about the problem. It was a professional experience.",
-    rating: 5,
-    date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Mamta+Bhargava&background=1f3c68&color=f4efe3&bold=true",
-  },
-  {
-    name: "Rishikesh Mukati",
-    text: "I recently got my teeth whitening treatment here. Dr Ishika Thakur explained the entire procedure clearly and made sure I was comfortable throughout the treatment.",
-    rating: 5,
-    date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Rishikesh+Mukati&background=1f3c68&color=f4efe3&bold=true",
-  },
-  {
-    name: "Divyansh Shukla",
-    text: "Got my teeth cleaned recently here. It was painless and the whole experience was mesmerising.",
-    rating: 5,
-    date: "Google Review",
-    avatar: "https://ui-avatars.com/api/?name=Divyansh+Shukla&background=1f3c68&color=f4efe3&bold=true",
   },
 ];
 
@@ -755,7 +757,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
 
 export const STATS = [
   { label: "Google Rating", value: 5, suffix: ".0" },
-  { label: "5-Star Reviews", value: 32, suffix: "+" },
+  { label: "5-Star Reviews", value: 41, suffix: "+" },
   { label: "Total Cases", value: 250, suffix: "+" },
   { label: "Years of Excellence", value: 2, suffix: "+" },
 ];
@@ -775,7 +777,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Is there any ongoing offer?",
-    a: "Yes. Up to 20% off is available on all dental treatments until 31st August 2026. Call or WhatsApp to confirm the offer and book your appointment.",
+    a: "Yes. Up to 20% off is available on all dental treatments until 30th September 2026. Call or WhatsApp to confirm the offer and book your appointment.",
   },
   {
     q: "How much will treatment cost?",

@@ -24,7 +24,7 @@ export const REVIEW_FALLBACK: GoogleReviewData = {
 const API_KEY = import.meta.env.VITE_GOOGLE_PLACES_KEY;
 const PLACE_ID = import.meta.env.VITE_GOOGLE_PLACE_ID;
 
-const CACHE_KEY = "ys_google_reviews_v2";
+const CACHE_KEY = "ys_google_reviews_v4";
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // re-fetch at most every 6 hours to save API quota
 
 interface PlacesReview {

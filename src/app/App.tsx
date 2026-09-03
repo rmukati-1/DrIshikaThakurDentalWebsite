@@ -36,9 +36,9 @@ import {
 
 const PHONE = CLINIC.phone;
 const PHONE_DISPLAY = CLINIC.phoneDisplay;
-/** Offer ends at midnight IST on 31 August 2026 */
-const OFFER_END_MS = new Date("2026-08-31T23:59:59+05:30").getTime();
-const OFFER_END_LABEL = "31st August 2026";
+/** Offer ends at midnight IST on 30 September 2026 */
+const OFFER_END_MS = new Date("2026-09-30T23:59:59+05:30").getTime();
+const OFFER_END_LABEL = "30th September 2026";
 
 const GALLERY = [clinic1, clinic4, clinic2, clinic3, clinic5, clinic6];
 
@@ -827,14 +827,27 @@ function HomePage() {
         .scroll-hide::-webkit-scrollbar { display: none; }
         .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
         body.video-modal-open a[aria-label="WhatsApp us"],
-        body.video-modal-open a[aria-label="Call us"] { display: none !important; }
+        body.video-modal-open a[aria-label="Call us"],
+        body.video-modal-open a[aria-label="Follow us on Instagram"] { display: none !important; }
         h1, h2 { font-family: 'Playfair Display', Georgia, serif; }
       `}</style>
 
       {/* ── Floating action buttons ── */}
-      {/* WhatsApp */}
+      {/* Instagram — bottom of stack */}
+      <a
+        href={CLINIC.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Follow us on Instagram"
+        onClick={() => trackEvent("instagram_click", { source: "floating" })}
+        className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] shadow-xl flex items-center justify-center hover:scale-110 transition-transform"
+      >
+        <Instagram size={24} className="text-white" />
+      </a>
+
+      {/* WhatsApp — above Instagram */}
       <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us"
-        className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] shadow-xl flex items-center justify-center hover:scale-110 transition-transform">
+        className="fixed bottom-[5.75rem] right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] shadow-xl flex items-center justify-center hover:scale-110 transition-transform">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
           <path d="M12 0C5.373 0 0 5.373 0 12c0 2.132.558 4.133 1.528 5.871L0 24l6.302-1.503A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.645-.52-5.148-1.424l-.368-.22-3.745.893.938-3.644-.24-.375A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
@@ -843,7 +856,7 @@ function HomePage() {
 
       {/* Call — stacked above WhatsApp */}
       <a href={`tel:${PHONE}`} aria-label="Call us"
-        className="fixed bottom-[5.75rem] right-5 z-50 w-14 h-14 rounded-full bg-[#1f3c68] shadow-xl flex items-center justify-center hover:bg-[#16294a] hover:scale-110 transition-all">
+        className="fixed bottom-[10.5rem] right-5 z-50 w-14 h-14 rounded-full bg-[#1f3c68] shadow-xl flex items-center justify-center hover:bg-[#16294a] hover:scale-110 transition-all">
         <Phone size={22} className="text-white" />
       </a>
 
@@ -1387,6 +1400,20 @@ function HomePage() {
             </FadeUp>
           ))}
         </div>
+        <FadeUp delay={200}>
+          <div className="text-center mt-10">
+            <a
+              href={CLINIC.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("google_reviews_click", { source: "reviews_section" })}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1f3c68] hover:text-[#152c50] transition-colors"
+            >
+              View all {google.reviewCount} reviews on Google
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </FadeUp>
       </section>
 
       {/* ════ SPECIAL OFFER ════ */}
