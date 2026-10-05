@@ -55,7 +55,7 @@ export async function submitBooking(values: BookingFormValues) {
       body: JSON.stringify({
         access_key: key,
         subject: `New Appointment Request — ${values.name}${values.service ? ` (${values.service})` : ""}`,
-        from_name: "Dr Jain Dental Studio Website",
+        from_name: "Dr Ishika Thakur Website",
         replyto: values.email?.trim() || undefined,
         name: values.name,
         email: values.email?.trim() || "ishikathakur428@gmail.com",

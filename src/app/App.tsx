@@ -433,7 +433,7 @@ function BeforeAfterCarousel() {
 /* ── Smile Gallery Page ── */
 function SmileGalleryPage() {
   useEffect(() => {
-    document.title = "Smile Gallery — Dr Jain Dental Studio, Indore";
+    document.title = "Smile Gallery — Dr. Ishika Thakur, Indore";
   }, []);
 
   return (
@@ -528,10 +528,10 @@ function TreatmentPage() {
 
   useEffect(() => {
     if (t) {
-      document.title = `${t.title} — Dr Jain Dental Studio, Indore`;
+      document.title = `${t.title} — Dr. Ishika Thakur, Indore`;
       trackEvent("treatment_view", { treatment_id: t.id });
     } else {
-      document.title = "Treatment — Dr Jain Dental Studio, Indore";
+      document.title = "Treatment — Dr. Ishika Thakur, Indore";
     }
   }, [t]);
 
@@ -744,7 +744,7 @@ function HomePage() {
   });
 
   useEffect(() => {
-    document.title = "Dr Jain Dental Studio | Dr. Ishika Thakur Dentist in Indore";
+    document.title = "Dr. Ishika Thakur | Dentist in Indore";
     // Clear any leftover scroll lock from a previous stuck video modal
     document.body.style.removeProperty("overflow");
     document.body.style.removeProperty("position");
