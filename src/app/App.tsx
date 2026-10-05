@@ -1732,7 +1732,7 @@ function HomePage() {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">Contact</p>
               <ul className="space-y-4">
-                <li className="flex items-start gap-3"><MapPin size={14} className="text-[#1f3c68] mt-0.5 shrink-0" /><a href={CLINIC.mapsUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("directions_click", { source: "footer" })} className="text-sm text-white/60 hover:text-white">{CLINIC.addressLine1}<br />{CLINIC.addressLine2}<br />{CLINIC.city}</a></li>
+                <li className="flex items-start gap-3"><MapPin size={14} className="text-[#1f3c68] mt-0.5 shrink-0" /><a href={CLINIC.mapsUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("directions_click", { source: "footer" })} className="text-sm text-white/60 hover:text-white">{CLINIC.addressLine1}<br />{CLINIC.addressLine2}<br />{CLINIC.addressLine3}<br />{CLINIC.city}</a></li>
                 <li className="flex items-center gap-3"><Phone size={14} className="text-[#1f3c68] shrink-0" /><a href={`tel:${PHONE}`} className="text-sm text-white/60 hover:text-white">{PHONE_DISPLAY}</a></li>
                 <li className="flex items-center gap-3"><Mail size={14} className="text-[#1f3c68] shrink-0" /><a href={`mailto:${CLINIC.email}`} className="text-sm text-white/60 hover:text-white">{CLINIC.email}</a></li>
                 <li className="flex items-center gap-3"><Clock size={14} className="text-[#1f3c68] shrink-0" /><span className="text-sm text-white/60">{CLINIC.hoursShort}</span></li>
