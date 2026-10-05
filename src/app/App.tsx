@@ -1007,7 +1007,7 @@ function HomePage() {
                 Looking for a trusted dentist in Indore near Annapurna Rd?
               </p>
               <p className="text-base text-[#6e6a5e] leading-relaxed mb-6 max-w-md">
-                At Dr Jain Dental Studio, Dr. Ishika Thakur provides comprehensive dental treatments — implants, root canal, teeth whitening, crowns and bridges, orthodontics, kids dentistry and preventive care — with clear advice and a comfortable, patient-first approach.
+                Dr. Ishika Thakur provides comprehensive dental treatments — implants, root canal, teeth whitening, crowns and bridges, orthodontics, kids dentistry and preventive care — with clear advice and a comfortable, patient-first approach.
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 mb-8 max-w-md">
                 {[
