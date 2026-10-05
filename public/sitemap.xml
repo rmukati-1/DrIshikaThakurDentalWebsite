@@ -1,60 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://yashvantesorriso.example.com/smile-gallery</loc>
-  </url>
-  <url>
-    <loc>https://yashvantesorriso.example.com/</loc>
+    <loc>https://drishikathakur.in/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/whitening</loc>
+    <loc>https://drishikathakur.in/smile-gallery</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drishikathakur.in/treatments/whitening</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/implants</loc>
+    <loc>https://drishikathakur.in/treatments/implants</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/aligners</loc>
+    <loc>https://drishikathakur.in/treatments/aligners</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/veneers</loc>
+    <loc>https://drishikathakur.in/treatments/veneers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/gum</loc>
+    <loc>https://drishikathakur.in/treatments/gum</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/extraction</loc>
+    <loc>https://drishikathakur.in/treatments/extraction</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/rct</loc>
+    <loc>https://drishikathakur.in/treatments/rct</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/bridges</loc>
+    <loc>https://drishikathakur.in/treatments/bridges</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/ortho</loc>
+    <loc>https://drishikathakur.in/treatments/ortho</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yashvantesorriso.example.com/treatments/family</loc>
+    <loc>https://drishikathakur.in/treatments/family</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

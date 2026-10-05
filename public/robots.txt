@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yashvantesorriso.example.com/sitemap.xml
+Sitemap: https://drishikathakur.in/sitemap.xml

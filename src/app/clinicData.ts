@@ -114,6 +114,7 @@ export const CLINIC = {
   brand: "Yashvantè Sorriso",
   doctor: "Dr. Ishika Thakur",
   doctorTitle: "BDS • General & Cosmetic Dentist",
+  siteUrl: "https://drishikathakur.in",
   phone: "+919232709987",
   phoneDisplay: "+91 92327 09987",
   email: "ishikathakur428@gmail.com",
@@ -128,8 +129,8 @@ export const CLINIC = {
   )}`,
   hoursShort: "Mon–Sat 4:00 pm – 9:30 pm · Sun by appointment",
   hoursDetail: "Monday to Saturday · 4:00 pm – 9:30 pm · Sunday by appointment",
-  rating: "5.0",
-  reviewCount: 41,
+  rating: "4.9",
+  reviewCount: 46,
   googleReviewsUrl:
     "https://www.google.com/search?q=dr+ishika+thakur&hl=en&gl=in#lrd=0x3962fd8c4f17c751:0xcb7eb992574fed3b,1",
   instagram: "https://www.instagram.com/happyrootsdentistry_by_y.i_/",
@@ -584,7 +585,7 @@ export const TREATMENTS: Treatment[] = [
   },
 ];
 
-// Actual reviews from the clinic's Google Business profile (5.0 rating, 41 reviews)
+// Actual reviews from the clinic's Google Business profile (4.9 rating, 46 reviews)
 export const REVIEWS = [
   {
     name: "Saikat Mitra",
@@ -757,7 +758,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
 
 export const STATS = [
   { label: "Google Rating", value: 5, suffix: ".0" },
-  { label: "5-Star Reviews", value: 41, suffix: "+" },
+  { label: "5-Star Reviews", value: 46, suffix: "+" },
   { label: "Total Cases", value: 250, suffix: "+" },
   { label: "Years of Excellence", value: 2, suffix: "+" },
 ];
