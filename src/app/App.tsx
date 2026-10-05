@@ -1004,10 +1004,10 @@ function HomePage() {
             </FadeUp>
             <FadeUp delay={160}>
               <p className="text-lg text-[#6e6a5e] leading-relaxed mb-4 max-w-md">
-                Looking for a dentist you can trust with your smile?
+                Looking for a trusted dentist in Indore near Annapurna Rd?
               </p>
               <p className="text-base text-[#6e6a5e] leading-relaxed mb-6 max-w-md">
-                At Dr Jain Dental Studio, Dr. Ishika Thakur focuses on honest advice, gentle care, and clear communication before any treatment begins. Whether you have tooth pain, need a routine checkup, want a brighter smile, or need to replace missing teeth, every option is explained in simple language so you can choose with confidence.
+                At Dr Jain Dental Studio, Dr. Ishika Thakur provides comprehensive dental treatments — implants, root canal, teeth whitening, crowns and bridges, orthodontics, kids dentistry and preventive care — with clear advice and a comfortable, patient-first approach.
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 mb-8 max-w-md">
                 {[
@@ -1239,16 +1239,13 @@ function HomePage() {
             <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight leading-tight mb-5">{CLINIC.doctor}</h2>
             <p className="text-sm font-semibold text-[#c6a15b] mb-4">{CLINIC.doctorTitle}</p>
             <p className="text-lg text-[#6e6a5e] leading-relaxed mb-4">
-              Choosing a dentist is not just about treatment. It is about feeling heard, informed, and comfortable at every step.
+              We provide comprehensive dental treatments in Indore, including dental implants, root canal treatment, teeth whitening, crowns and bridges, orthodontics, pediatric dentistry, and preventive oral care.
             </p>
             <p className="text-[#6e6a5e] leading-relaxed mb-4">
-              Dr. Ishika Thakur is known for her gentle approach, patient-first mindset, and commitment to ethical dental care. Every consultation begins with careful listening, a clear diagnosis, and practical guidance that helps you understand exactly what is needed and why.
-            </p>
-            <p className="text-[#6e6a5e] leading-relaxed mb-4">
-              From routine cleanings and fillings to root canal treatment, crowns, implants, braces, aligners, dentures, and smile makeovers, every plan is tailored to your needs. Nothing rushed, nothing unnecessary, and nothing hidden.
+              Our goal is to deliver personalised treatment using modern technology, high standards of sterilisation, and a patient-centered approach. Dr. Ishika Thakur focuses on healthy, confident smiles while keeping every visit comfortable and stress-free.
             </p>
             <p className="text-[#6e6a5e] leading-relaxed mb-8">
-              Located on Annapurna Road in Indore, Dr Jain Dental Studio combines modern dental technology with a calm, welcoming environment so you can feel relaxed from your first visit to your final result.
+              Whether you need routine dental care or a complete smile transformation, visit us on Annapurna Rd near Jawa showroom, Model Town Colony, Indore — for trusted, ethical, and quality dental services.
             </p>
             <div className="flex flex-wrap gap-2.5">
               {[
