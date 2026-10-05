@@ -777,7 +777,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Is there any ongoing offer?",
-    a: "Yes. Up to 20% off is available on all dental treatments until 30th September 2026. Call or WhatsApp to confirm the offer and book your appointment.",
+    a: "Yes. Up to 20% off is available on all dental treatments until 31st December 2026. Call or WhatsApp to confirm the offer and book your appointment.",
   },
   {
     q: "How much will treatment cost?",

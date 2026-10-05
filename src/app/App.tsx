@@ -36,9 +36,9 @@ import {
 
 const PHONE = CLINIC.phone;
 const PHONE_DISPLAY = CLINIC.phoneDisplay;
-/** Offer ends at midnight IST on 30 September 2026 */
-const OFFER_END_MS = new Date("2026-09-30T23:59:59+05:30").getTime();
-const OFFER_END_LABEL = "30th September 2026";
+/** Offer ends at midnight IST on 31 December 2026 */
+const OFFER_END_MS = new Date("2026-12-31T23:59:59+05:30").getTime();
+const OFFER_END_LABEL = "31st December 2026";
 
 const GALLERY = [clinic1, clinic4, clinic2, clinic3, clinic5, clinic6];
 
