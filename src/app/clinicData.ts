@@ -118,14 +118,14 @@ export const CLINIC = {
   phone: "+919232709987",
   phoneDisplay: "+91 92327 09987",
   email: "ishikathakur428@gmail.com",
-  addressLine1: "10, Annapurna Road",
-  addressLine2: "Near Royal Enfield Showroom",
-  addressLine3: "Model Town Colony, Sachidanand Nagar",
+  addressLine1: "10, Annapurna Rd",
+  addressLine2: "Near Jawa showroom",
+  addressLine3: "Model Town Colony, Revenue Colony, Sachidanand Nagar",
   city: "Indore, Madhya Pradesh 452009",
   addressFull:
-    "10, Annapurna Road, near Royal Enfield showroom, Model Town Colony, Sachidanand Nagar, Indore, Madhya Pradesh 452009",
+    "10, Annapurna Rd, near Jawa showroom, Model Town Colony, Revenue Colony, Sachidanand Nagar, Indore, Madhya Pradesh 452009",
   mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    "Dr Ishika Thakur, 10 Annapurna Rd, near Royal Enfield showroom, Model Town Colony, Indore, Madhya Pradesh 452009",
+    "Dr Ishika Thakur, 10 Annapurna Rd, near Jawa showroom, Model Town Colony, Revenue Colony, Sachidanand Nagar, Indore, Madhya Pradesh 452009",
   )}`,
   hoursShort: "Mon–Sat 4:00 pm – 9:30 pm · Sun by appointment",
   hoursDetail: "Monday to Saturday · 4:00 pm – 9:30 pm · Sunday by appointment",
@@ -766,7 +766,7 @@ export const STATS = [
 export const FAQ_ITEMS = [
   {
     q: "Where is the clinic in Indore?",
-    a: "10, Annapurna Road — near the Royal Enfield showroom, Model Town Colony / Sachidanand Nagar, Indore 452009. Search “Dr Ishika Thakur” on Google for directions.",
+    a: "10, Annapurna Rd — near Jawa showroom, Model Town Colony, Revenue Colony, Sachidanand Nagar, Indore 452009. Search “Dr Ishika Thakur” on Google for directions.",
   },
   {
     q: "What are the timings?",

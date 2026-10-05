@@ -1530,7 +1530,7 @@ function HomePage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e]">Address</p>
-                    <p className="text-xs font-semibold text-[#111d33]">{CLINIC.addressLine1}<br />{CLINIC.addressLine2}<br />{CLINIC.city}</p>
+                    <p className="text-xs font-semibold text-[#111d33]">{CLINIC.addressLine1}<br />{CLINIC.addressLine2}<br />{CLINIC.addressLine3}<br />{CLINIC.city}</p>
                     <p className="text-[10px] font-semibold text-[#1f3c68] mt-1 flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
                       Get Directions <ArrowUpRight size={10} />
                     </p>
