@@ -127,8 +127,8 @@ export const CLINIC = {
   mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     "Dr Ishika Thakur, 10 Annapurna Rd, near Jawa showroom, Model Town Colony, Revenue Colony, Sachidanand Nagar, Indore, Madhya Pradesh 452009",
   )}`,
-  hoursShort: "Mon–Sat 12:00 pm – 9:30 pm · Sun by appointment",
-  hoursDetail: "Monday to Saturday · 12:00 pm – 9:30 pm · Sunday by appointment",
+  hoursShort: "Mon–Sat 4:00 pm – 9:30 pm · Sun by appointment",
+  hoursDetail: "Monday to Saturday · 4:00 pm – 9:30 pm · Sunday by appointment",
   rating: "4.9",
   reviewCount: 46,
   googleReviewsUrl:
@@ -568,7 +568,7 @@ export const TREATMENTS: Treatment[] = [
       "Clear explanation before treatment",
       "Clean, well-maintained clinic",
       "Easy booking on WhatsApp",
-      "Afternoon and evening hours after work or college",
+      "Evening hours after work or college",
     ],
     ideal: ["Pain or sensitivity", "Regular cleaning", "Child’s first visit", "Dental anxiety", "Free checkup offer"],
     aftercare: [
@@ -770,7 +770,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What are the timings?",
-    a: "We are open Monday to Saturday from 12:00 pm to 9:30 pm. Sunday visits are available by appointment.",
+    a: "We are open Monday to Saturday from 4:00 pm to 9:30 pm. Sunday visits are available by appointment.",
   },
   {
     q: "How do I book an appointment?",

@@ -1100,7 +1100,7 @@ function HomePage() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-[#111d33]">Open Today</p>
-                  <p className="text-[10px] text-[#6e6a5e]">12:00 pm – 9:30 pm</p>
+                  <p className="text-[10px] text-[#6e6a5e]">4:00 pm – 9:30 pm</p>
                 </div>
               </div>
             </div>
@@ -1230,7 +1230,7 @@ function HomePage() {
                 <li>✓ Honest Treatment Planning</li>
                 <li>✓ Modern Sterilization Standards</li>
                 <li>✓ Convenient Annapurna Road Location</li>
-                <li>✓ Afternoon & Evening Appointments</li>
+                <li>✓ Evening Appointments Available</li>
               </ul>
             </div>
           </FadeUp>
@@ -1289,8 +1289,8 @@ function HomePage() {
               },
               {
                 icon: Clock,
-                title: "Convenient Afternoon & Evening Appointments",
-                desc: "Busy with work or college? Our afternoon and evening timings make it easier to get quality dental care without disrupting your day.",
+                title: "Convenient Evening & Weekend Appointments",
+                desc: "Busy with work or college? Our evening timings make it easier to get quality dental care without disrupting your day.",
               },
               {
                 icon: Sparkles,
@@ -1694,7 +1694,7 @@ function HomePage() {
                 <span className="font-bold text-lg font-['Playfair_Display',serif]">Yashvantè <span className="text-[#c6a15b]">Sorriso</span></span>
               </div>
               <p className="text-sm text-white/50 leading-relaxed mb-5">
-                Dr. Ishika Thakur · Annapurna Road, Indore. Gentle care, clear advice, and convenient afternoon & evening appointments.
+                Dr. Ishika Thakur · Annapurna Road, Indore. Gentle care, clear advice, and convenient evening appointments.
               </p>
               <div className="flex gap-3">
                 <a href={CLINIC.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
