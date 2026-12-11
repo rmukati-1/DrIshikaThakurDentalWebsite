@@ -127,10 +127,10 @@ export const CLINIC = {
   mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     "Dr Ishika Thakur, 10 Annapurna Rd, near Jawa showroom, Model Town Colony, Revenue Colony, Sachidanand Nagar, Indore, Madhya Pradesh 452009",
   )}`,
-  hoursShort: "Mon–Sat 4:00 pm – 9:30 pm · Sun by appointment",
-  hoursDetail: "Monday to Saturday · 4:00 pm – 9:30 pm · Sunday by appointment",
+  hoursShort: "Mon–Sat 4:30 pm – 9:00 pm · Sun by appointment",
+  hoursDetail: "Monday to Saturday · 4:30 pm – 9:00 pm · Sunday by appointment",
   rating: "4.9",
-  reviewCount: 46,
+  reviewCount: 66,
   googleReviewsUrl:
     "https://www.google.com/search?q=dr+ishika+thakur&hl=en&gl=in#lrd=0x3962fd8c4f17c751:0xcb7eb992574fed3b,1",
   instagram: "https://www.instagram.com/happyrootsdentistry_by_y.i_/",
@@ -284,7 +284,7 @@ export const TREATMENTS: Treatment[] = [
     longDesc:
       "Veneers suit people who need more than whitening alone — chips, uneven shape, dark stains or small gaps. A thin porcelain shell is carefully bonded to the tooth. It has a natural enamel-like shine and resists stains. Many patients in Indore choose this before a wedding or important event. We show a smile design first, then begin treatment.",
     price: "From ₹ per tooth",
-    priceNote: "Full smile packages available",
+    priceNote: "Planned per tooth after a smile design",
     duration: "2 hours / visit",
     sessions: "2 visits",
     recovery: "No downtime",
@@ -415,7 +415,7 @@ export const TREATMENTS: Treatment[] = [
     heroImage: heroRct,
     desc: "Infected pulp inside the tooth is cleaned, disinfected and sealed. A crown is often placed for long-term strength.",
     longDesc:
-      "Toothache that wakes you at night, swelling, or pain on biting often means the nerve inside is infected. RCT cleans the canals, removes the infection and seals the tooth so you can keep it. Many patients on Google mention smooth RCT and crown work with Dr. Ishika. Local anaesthesia keeps the visit comfortable, and a crown afterwards protects the tooth while chewing.",
+      "Toothache that wakes you at night, swelling, or pain on biting often means the nerve inside is infected. RCT cleans the canals, removes the infection and seals the tooth so you can keep it. Every step is explained before we begin. Local anaesthesia keeps the visit comfortable, and a crown afterwards protects the tooth while chewing.",
     price: "From ₹",
     priceNote: "Crown cost quoted separately after RCT",
     duration: "45–90 min / visit",
@@ -545,11 +545,11 @@ export const TREATMENTS: Treatment[] = [
     title: "General & Family Dentistry",
     tagline: "Pain relief, cleaning, fillings and checkups for the whole family.",
     heroImage: IMG.consult,
-    desc: "Regular cleaning, cavity fillings and checkup offers — for kids to elders.",
+    desc: "Regular cleaning, cavity fillings and check-ups — for kids to elders.",
     longDesc:
       "We begin with a proper checkup and, when needed, an X-ray so you understand the problem clearly before treatment starts. Scaling and polishing help reduce buildup, stains, and bad breath, while early cavities can often be treated with a simple filling. If you have pain or sensitivity, we first find the cause and then recommend the most suitable treatment. The clinic is clean, welcoming, and designed to make every visit feel comfortable.",
     price: "From checkup",
-    priceNote: "Limited-time free dental checkup offers available",
+    priceNote: "Clear estimate shared after your check-up",
     duration: "30–60 min",
     sessions: "Cleaning every 6 months recommended",
     recovery: "Usually none",
@@ -570,7 +570,7 @@ export const TREATMENTS: Treatment[] = [
       "Easy booking on WhatsApp",
       "Evening hours after work or college",
     ],
-    ideal: ["Pain or sensitivity", "Regular cleaning", "Child’s first visit", "Dental anxiety", "Free checkup offer"],
+    ideal: ["Pain or sensitivity", "Regular cleaning", "Child’s first visit", "Dental anxiety", "Family check-ups"],
     aftercare: [
       "Brush twice daily with a soft brush",
       "Floss or use an interdental brush once a day",
@@ -758,9 +758,9 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
 
 export const STATS = [
   { label: "Google Rating", value: 5, suffix: ".0" },
-  { label: "5-Star Reviews", value: 46, suffix: "+" },
+  { label: "Google Reviews", value: 66, suffix: "+" },
   { label: "Total Cases", value: 250, suffix: "+" },
-  { label: "Years of Excellence", value: 2, suffix: "+" },
+  { label: "Years of Experience", value: 2, suffix: "+" },
 ];
 
 export const FAQ_ITEMS = [
@@ -770,19 +770,23 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What are the timings?",
-    a: "We are open Monday to Saturday from 4:00 pm to 9:30 pm. Sunday visits are available by appointment.",
+    a: "We are open Monday to Saturday from 4:30 pm to 9:00 pm. Sunday visits are available by appointment.",
   },
   {
     q: "How do I book an appointment?",
     a: "Call +91 92327 09987 or send us a WhatsApp message, and we will contact you shortly.",
   },
   {
-    q: "Is there any ongoing offer?",
-    a: "Yes. Up to 20% off is available on all dental treatments until 31st December 2026. Call or WhatsApp to confirm the offer and book your appointment.",
+    q: "Which areas near Annapurna Road do you serve?",
+    a: "Patients visit us from Model Town Colony, Revenue Colony, Sachidanand Nagar, Annapurna, Sudama Nagar, Usha Nagar and nearby areas of Indore. The clinic is on Annapurna Road, near the Jawa showroom.",
+  },
+  {
+    q: "Can I come in the evening for a toothache?",
+    a: "Yes. We see patients Monday to Saturday from 4:30 pm to 9:00 pm, and on Sunday by appointment. Call or WhatsApp +91 92327 09987 before coming so we can keep a slot ready.",
   },
   {
     q: "How much will treatment cost?",
-    a: "Every case is different — we check first, then share a clear estimate. “From ₹” on the site is a rough guide; the final amount comes with your treatment plan.",
+    a: "Every case is different — we check first, then share a clear estimate. You get the full cost in writing with your treatment plan, before anything starts.",
   },
   {
     q: "Is the clinic clean and well maintained?",

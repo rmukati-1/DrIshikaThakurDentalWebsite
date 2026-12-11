@@ -24,6 +24,17 @@ import clinic6 from "../assets/clinic/clinic-6.jpg";
 import { trackEvent } from "../lib/analytics";
 import { bookingSchema, submitBooking, type BookingFormValues } from "../lib/booking";
 import { fetchGoogleReviews, REVIEW_FALLBACK, type GoogleReviewData } from "../lib/googleReviews";
+import { findSeoPage } from "./seoPages.js";
+
+/** Set the page title and meta description to match the pre-built page. */
+function applySeo(path: string, fallbackTitle?: string) {
+  const page = findSeoPage(path);
+  document.title = page?.title ?? fallbackTitle ?? document.title;
+  if (page) {
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://drishikathakur.in" + (path === "/" ? "/" : path));
+  }
+}
 import {
   CLINIC,
   WHATSAPP,
@@ -36,9 +47,6 @@ import {
 
 const PHONE = CLINIC.phone;
 const PHONE_DISPLAY = CLINIC.phoneDisplay;
-/** Offer ends at midnight IST on 31 December 2026 */
-const OFFER_END_MS = new Date("2026-12-31T23:59:59+05:30").getTime();
-const OFFER_END_LABEL = "31st December 2026";
 
 const GALLERY = [clinic1, clinic4, clinic2, clinic3, clinic5, clinic6];
 
@@ -189,7 +197,7 @@ function CountUnit({ value, label }: { value: number; label: string }) {
       <div className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center text-2xl font-bold text-white tabular-nums border border-white/20">
         {String(value).padStart(2, "0")}
       </div>
-      <div className="mt-1.5 text-[10px] uppercase tracking-widest text-white/60 font-medium">{label}</div>
+      <div className="mt-1.5 text-xs uppercase tracking-widest text-white/60 font-medium">{label}</div>
     </div>
   );
 }
@@ -214,7 +222,7 @@ function BeforeAfterSplit({
           loading="lazy"
           className="block max-h-full max-w-full h-full w-full object-contain object-center"
         />
-        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-white/90 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold tracking-wider text-[#6e6a5e] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow">BEFORE</div>
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-white/90 backdrop-blur-sm text-xs sm:text-[11px] font-bold tracking-wider text-[#6e6a5e] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow">BEFORE</div>
       </div>
 
       {/* After — right */}
@@ -225,7 +233,7 @@ function BeforeAfterSplit({
           loading="lazy"
           className="block max-h-full max-w-full h-full w-full object-contain object-center"
         />
-        <div className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-white/90 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold tracking-wider text-[#1f3c68] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow">AFTER</div>
+        <div className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-white/90 backdrop-blur-sm text-xs sm:text-[11px] font-bold tracking-wider text-[#1f3c68] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow">AFTER</div>
       </div>
 
       {/* Center divider */}
@@ -235,7 +243,7 @@ function BeforeAfterSplit({
       <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 pointer-events-none flex items-center gap-2 max-w-[calc(100%-1.5rem)]">
         <img src={logoImg} alt="" className="w-7 h-7 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-white/70 shadow-lg opacity-90 shrink-0" />
         <div className="bg-[#0a1428]/45 backdrop-blur-sm rounded-full px-2.5 sm:px-3.5 py-0.5 sm:py-1 shadow-lg">
-          <p className="text-[9px] sm:text-[11px] font-semibold tracking-[0.14em] text-white/90 whitespace-nowrap font-['Playfair_Display',serif]">Dr. Ishika Thakur</p>
+          <p className="text-[11px] sm:text-[11px] font-semibold tracking-[0.14em] text-white/90 whitespace-nowrap font-['Playfair_Display',serif]">Dr. Ishika Thakur</p>
         </div>
       </div>
     </div>
@@ -367,7 +375,7 @@ function BeforeAfterCarousel() {
                     <div className="mt-5 grid grid-cols-2 gap-3">
                       {[{ label: "Duration", value: c.duration }, { label: "Longevity", value: c.longevity }].map(item => (
                         <div key={item.label} className="bg-white rounded-2xl border border-[rgba(31,60,104,0.08)] p-3.5">
-                          <p className="text-[10px] text-[#6e6a5e] font-semibold uppercase tracking-wider">{item.label}</p>
+                          <p className="text-xs text-[#6e6a5e] font-semibold uppercase tracking-wider">{item.label}</p>
                           <p className="mt-1 text-sm font-bold text-[#111d33]">{item.value}</p>
                         </div>
                       ))}
@@ -388,7 +396,7 @@ function BeforeAfterCarousel() {
                           </span>
                         </div>
                         <div className="absolute bottom-3 left-4 right-4">
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-[#d4af5f]">Patient Testimonial</p>
+                          <p className="text-xs font-bold uppercase tracking-widest text-[#d4af5f]">Patient Testimonial</p>
                           <p className="text-sm font-semibold text-white mt-0.5">{c.videoLabel}</p>
                         </div>
                       </div>
@@ -409,8 +417,9 @@ function BeforeAfterCarousel() {
         </p>
         <div className="flex items-center gap-2.5">
           {cases.map((c, i) => (
-            <button key={c.id} onClick={() => setIndex(i)} aria-label={`Go to case ${i + 1}`}
-              className={`h-2 rounded-full transition-all duration-500 ${i === index ? "w-8 bg-[#1f3c68]" : "w-2 bg-[#1f3c68]/20 hover:bg-[#1f3c68]/40"}`} />
+            <button key={c.id} onClick={() => setIndex(i)} aria-label={`Go to case ${i + 1}`} className="py-4 px-1 -my-4">
+              <span className={`block h-2 rounded-full transition-all duration-500 ${i === index ? "w-8 bg-[#1f3c68]" : "w-2 bg-[#1f3c68]/20 hover:bg-[#1f3c68]/40"}`} />
+            </button>
           ))}
         </div>
         <div className="flex items-center gap-3">
@@ -433,7 +442,7 @@ function BeforeAfterCarousel() {
 /* ── Smile Gallery Page ── */
 function SmileGalleryPage() {
   useEffect(() => {
-    document.title = "Smile Gallery — Dr. Ishika Thakur, Indore";
+    applySeo("/smile-gallery");
   }, []);
 
   return (
@@ -442,8 +451,8 @@ function SmileGalleryPage() {
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[rgba(31,60,104,0.08)]">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <img src={logoImg} alt="Yashvantè Sorriso logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
-            <span className="font-bold tracking-tight font-['Playfair_Display',serif]">Yashvantè <span className="text-[#b8933f]">Sorriso</span></span>
+            <img src={logoImg} alt="Dr Ishika Thakur Dental Clinic logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
+            <span className="flex flex-col leading-tight"><span className="font-bold tracking-tight font-['Playfair_Display',serif] whitespace-nowrap">Yashvantè <span className="text-[#b8933f]">Sorriso</span></span><span className="text-xs font-semibold tracking-wide text-[#6e6a5e] whitespace-nowrap">Dr Ishika Thakur Dental Clinic</span></span>
           </Link>
           <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 bg-[#1f3c68] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#152c50] transition-colors">
             <Phone size={14} /> Call
@@ -470,7 +479,7 @@ function SmileGalleryPage() {
                   <BeforeAfterSplit before={c.before} after={c.after} alt={c.treatment} />
                 </div>
                 <div className="p-6 text-center">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#b8933f]">Case {String(i + 1).padStart(2, "0")}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#b8933f]">Case {String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-1.5 text-xl font-bold tracking-tight">{c.treatment}</h3>
                 </div>
               </div>
@@ -528,7 +537,7 @@ function TreatmentPage() {
 
   useEffect(() => {
     if (t) {
-      document.title = `${t.title} — Dr. Ishika Thakur, Indore`;
+      applySeo(`/treatments/${t.id}`, `${t.title} — Dr. Ishika Thakur, Indore`);
       trackEvent("treatment_view", { treatment_id: t.id });
     } else {
       document.title = "Treatment — Dr. Ishika Thakur, Indore";
@@ -559,8 +568,8 @@ function TreatmentPage() {
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[rgba(31,60,104,0.08)]">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <img src={logoImg} alt="Yashvantè Sorriso logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
-            <span className="font-bold tracking-tight font-['Playfair_Display',serif]">Yashvantè <span className="text-[#b8933f]">Sorriso</span></span>
+            <img src={logoImg} alt="Dr Ishika Thakur Dental Clinic logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
+            <span className="flex flex-col leading-tight"><span className="font-bold tracking-tight font-['Playfair_Display',serif] whitespace-nowrap">Yashvantè <span className="text-[#b8933f]">Sorriso</span></span><span className="text-xs font-semibold tracking-wide text-[#6e6a5e] whitespace-nowrap">Dr Ishika Thakur Dental Clinic</span></span>
           </Link>
           <div className="flex items-center gap-3">
             <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 bg-[#1f3c68] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#152c50] transition-colors">
@@ -597,7 +606,7 @@ function TreatmentPage() {
         <div className="max-w-4xl mx-auto grid grid-cols-3 divide-x divide-[rgba(31,60,104,0.1)]">
           {[{ label: "Duration", val: t.duration }, { label: "Sessions", val: t.sessions }, { label: "Recovery", val: t.recovery }].map(m => (
             <div key={m.label} className="px-4 py-4 text-center">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#6e6a5e]">{m.label}</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#6e6a5e]">{m.label}</p>
               <p className="text-sm font-bold text-[#111d33] mt-0.5">{m.val}</p>
             </div>
           ))}
@@ -727,8 +736,6 @@ function HomePage() {
   const [activeReview, setActiveReview] = useState(0);
   const [heroSlide, setHeroSlide] = useState(0);
   const [google, setGoogle] = useState<GoogleReviewData>(REVIEW_FALLBACK);
-  const countdown = useCountdown(OFFER_END_MS);
-  const offerActive = countdown.d + countdown.h + countdown.m + countdown.s > 0;
 
   const {
     register,
@@ -744,7 +751,7 @@ function HomePage() {
   });
 
   useEffect(() => {
-    document.title = "Dr. Ishika Thakur | Dentist in Indore";
+    applySeo("/");
     // Clear any leftover scroll lock from a previous stuck video modal
     document.body.style.removeProperty("overflow");
     document.body.style.removeProperty("position");
@@ -840,14 +847,14 @@ function HomePage() {
         rel="noopener noreferrer"
         aria-label="Follow us on Instagram"
         onClick={() => trackEvent("instagram_click", { source: "floating" })}
-        className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] shadow-xl flex items-center justify-center hover:scale-110 transition-transform"
+        className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] shadow-xl hidden md:flex items-center justify-center hover:scale-110 transition-transform"
       >
         <Instagram size={24} className="text-white" />
       </a>
 
       {/* WhatsApp — above Instagram */}
       <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us"
-        className="fixed bottom-[5.75rem] right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] shadow-xl flex items-center justify-center hover:scale-110 transition-transform">
+        className="fixed bottom-4 right-4 md:bottom-[5.75rem] md:right-5 z-50 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#25D366] shadow-xl flex items-center justify-center hover:scale-110 transition-transform">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
           <path d="M12 0C5.373 0 0 5.373 0 12c0 2.132.558 4.133 1.528 5.871L0 24l6.302-1.503A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.645-.52-5.148-1.424l-.368-.22-3.745.893.938-3.644-.24-.375A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
@@ -856,7 +863,7 @@ function HomePage() {
 
       {/* Call — stacked above WhatsApp */}
       <a href={`tel:${PHONE}`} aria-label="Call us"
-        className="fixed bottom-[10.5rem] right-5 z-50 w-14 h-14 rounded-full bg-[#1f3c68] shadow-xl flex items-center justify-center hover:bg-[#16294a] hover:scale-110 transition-all">
+        className="fixed bottom-[4.5rem] right-4 md:bottom-[10.5rem] md:right-5 z-50 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#1f3c68] shadow-xl flex items-center justify-center hover:bg-[#16294a] hover:scale-110 transition-all">
         <Phone size={22} className="text-white" />
       </a>
 
@@ -864,10 +871,13 @@ function HomePage() {
       <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${scrolled ? "bg-white/80 backdrop-blur-xl shadow-sm border-b border-[rgba(31,60,104,0.08)]" : "bg-transparent"}`}>
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <img src={logoImg} alt="Yashvantè Sorriso logo"
+            <img src={logoImg} alt="Dr Ishika Thakur Dental Clinic logo"
               className="w-10 h-10 rounded-full object-cover ring-1 ring-[#c6a15b]/50 shadow-sm" />
-            <span className="font-bold text-[#111d33] tracking-tight text-lg font-['Playfair_Display',serif]">
-              Yashvantè <span className="text-[#c6a15b]">Sorriso</span>
+            <span className="flex flex-col leading-tight md:hidden lg:flex">
+              <span className="font-bold text-[#111d33] tracking-tight text-lg font-['Playfair_Display',serif] whitespace-nowrap">
+                Yashvantè <span className="text-[#c6a15b]">Sorriso</span>
+              </span>
+              <span className="text-xs font-semibold tracking-wide text-[#6e6a5e] whitespace-nowrap">Dr Ishika Thakur Dental Clinic</span>
             </span>
           </div>
           <div className="hidden md:flex items-center gap-6 lg:gap-8">
@@ -938,48 +948,6 @@ function HomePage() {
         )}
       </nav>
 
-      {/* ── Offer banner — in page flow, scrolls with the page ── */}
-      {offerActive && (
-        <div className="pt-[4.75rem] -mb-28 px-3 flex justify-center relative z-30" style={{ animation: "slideUp 0.5s ease both" }}>
-          <div
-            role="link"
-            tabIndex={0}
-            aria-label="View limited-time dental offer"
-            onClick={() => document.getElementById("special-offer")?.scrollIntoView({ behavior: "smooth" })}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                document.getElementById("special-offer")?.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-            className="w-full max-w-lg cursor-pointer"
-          >
-            <div className="flex items-center gap-3 bg-[#111d33] text-white rounded-2xl px-4 py-3 shadow-xl shadow-[#111d33]/20 border border-[#c6a15b]/35 hover:border-[#c6a15b]/60 transition-colors">
-              <div className="w-9 h-9 rounded-full bg-[#c6a15b]/20 border border-[#c6a15b]/40 flex items-center justify-center shrink-0">
-                <Sparkles size={15} className="text-[#c6a15b]" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold leading-tight">Up to 20% Off — All Treatments</p>
-                <p className="text-[11px] text-white/65 mt-0.5 tabular-nums">
-                  Ends in {String(countdown.d).padStart(2, "0")}d : {String(countdown.h).padStart(2, "0")}h : {String(countdown.m).padStart(2, "0")}m
-                </p>
-              </div>
-              <a
-                href={`tel:${PHONE}`}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  trackEvent("offer_banner_call");
-                }}
-                className="shrink-0 inline-flex items-center gap-1.5 bg-[#c6a15b] text-[#111d33] text-xs font-bold px-3.5 py-2 rounded-full hover:bg-[#d4af5f] transition-colors"
-              >
-                <Phone size={12} /> Call
-              </a>
-              <ChevronDown size={16} className="shrink-0 text-white/60" />
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* ════ HERO ════ */}
       <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -987,19 +955,19 @@ function HomePage() {
           <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#c6a15b]/12 to-transparent rounded-full blur-3xl -translate-x-1/3" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center py-24">
+        <div className="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center py-16 md:py-24">
           <div>
             <FadeUp delay={0}>
               <div className="inline-flex items-center gap-2 bg-[#f4efe3] border border-[rgba(31,60,104,0.2)] rounded-full px-4 py-1.5 mb-8">
                 <Star size={12} className="fill-amber-400 text-amber-400" />
-                <span className="text-xs font-semibold text-[#1f3c68] tracking-wide uppercase">Trusted Dental Care in Indore</span>
+                <span className="text-xs font-semibold text-[#1f3c68] tracking-wide uppercase">Evening dentist · Annapurna Rd, Indore</span>
               </div>
             </FadeUp>
             <FadeUp delay={80}>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#111d33] leading-[1.05] tracking-tight mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#111d33] leading-[1.05] tracking-tight mb-6">
                 Smile With Confidence.
                 <span className="block bg-gradient-to-r from-[#1f3c68] to-[#c6a15b] bg-clip-text text-transparent">Gentle Dental Care</span>
-                You Can Trust.
+                <span className="block mt-3 text-2xl sm:text-3xl lg:text-4xl leading-tight">on Annapurna Road, Indore.</span>
               </h1>
             </FadeUp>
             <FadeUp delay={160}>
@@ -1087,7 +1055,7 @@ function HomePage() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-[#111d33]">Treatment</p>
-                  <p className="text-[10px] text-[#6e6a5e] transition-opacity duration-500" key={HERO_SLIDES[heroSlide].treatment}>
+                  <p className="text-xs text-[#6e6a5e] transition-opacity duration-500" key={HERO_SLIDES[heroSlide].treatment}>
                     {HERO_SLIDES[heroSlide].treatment}
                   </p>
                 </div>
@@ -1100,7 +1068,7 @@ function HomePage() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-[#111d33]">Open Today</p>
-                  <p className="text-[10px] text-[#6e6a5e]">4:00 pm – 9:30 pm</p>
+                  <p className="text-xs text-[#6e6a5e]">4:30 pm – 9:00 pm</p>
                 </div>
               </div>
             </div>
@@ -1109,24 +1077,24 @@ function HomePage() {
       </section>
 
       {/* ════ STATS ════ */}
-      <section className="py-20 bg-white border-y border-[rgba(31,60,104,0.08)]">
+      <section className="py-14 md:py-20 bg-white border-y border-[rgba(31,60,104,0.08)]">
         <div className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
           {STATS.map(s => {
             // Keep the Google-sourced stats in sync with the live profile data
             if (s.label === "Google Rating") return <StatCard key={s.label} {...s} value={Math.floor(google.rating)} suffix={`.${Math.round((google.rating % 1) * 10)}`} />;
-            if (s.label === "5-Star Reviews") return <StatCard key={s.label} {...s} value={google.reviewCount} />;
+            if (s.label === "Google Reviews") return <StatCard key={s.label} {...s} value={google.reviewCount} />;
             return <StatCard key={s.label} {...s} />;
           })}
         </div>
       </section>
 
       {/* ════ SERVICES ════ */}
-      <section id="services" className="py-28 max-w-7xl mx-auto px-6">
+      <section id="services" className="py-16 md:py-28 max-w-7xl mx-auto px-6">
         <FadeUp>
           <div className="text-center mb-16">
             <p className="text-xs font-bold uppercase tracking-widest text-[#1f3c68] mb-3">Our Treatments</p>
             <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight">
-              Clear care,<br /><span className="text-[#6e6a5e] font-normal">explained simply.</span>
+              Dental treatments in Indore,<br /><span className="text-[#6e6a5e] font-normal">explained simply.</span>
             </h2>
             <p className="mt-4 text-[#6e6a5e] max-w-md mx-auto">Explore treatments designed to restore comfort, function, and confidence. Tap any card to see how it works, how many visits it may need, and who it suits best.</p>
           </div>
@@ -1187,7 +1155,7 @@ function HomePage() {
       </section>
 
       {/* ════ BEFORE/AFTER ════ */}
-      <section id="results" className="scroll-mt-20 py-24 bg-white">
+      <section id="results" className="scroll-mt-20 py-16 md:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <FadeUp>
             <div className="text-center mb-12">
@@ -1212,7 +1180,7 @@ function HomePage() {
       </section>
 
       {/* ════ DOCTOR ════ */}
-      <section id="about" className="py-28 max-w-7xl mx-auto px-6">
+      <section id="about" className="py-16 md:py-28 max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <FadeUp className="relative mb-10">
             <div className="rounded-3xl overflow-hidden bg-white shadow-2xl shadow-[#1f3c68]/10">
@@ -1224,7 +1192,7 @@ function HomePage() {
                 <Award size={14} className="text-[#1f3c68]" />
                 <span className="text-xs font-bold text-[#111d33]">Quick Facts</span>
               </div>
-              <ul className="text-[10px] text-[#6e6a5e] space-y-0.5">
+              <ul className="text-xs text-[#6e6a5e] space-y-0.5">
                 <li>✓ Experienced General Dentist</li>
                 <li>✓ Gentle & Comfortable Treatment</li>
                 <li>✓ Honest Treatment Planning</li>
@@ -1262,7 +1230,7 @@ function HomePage() {
       </section>
 
       {/* ════ WHY CHOOSE US ════ */}
-      <section className="py-28 bg-[#111d33] relative overflow-hidden">
+      <section className="py-16 md:py-28 bg-[#111d33] relative overflow-hidden">
         <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#1f3c68]/40 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#c6a15b]/10 blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 relative">
@@ -1346,12 +1314,12 @@ function HomePage() {
       </section>
 
       {/* ════ GALLERY ════ */}
-      <section id="gallery" className="scroll-mt-20 py-24 bg-white">
+      <section id="gallery" className="scroll-mt-20 py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <FadeUp>
             <div className="text-center mb-12">
               <p className="text-xs font-bold uppercase tracking-widest text-[#1f3c68] mb-3">Our Clinic</p>
-              <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight">Clean, calm, and welcoming.</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-[#111d33] tracking-tight">Our clinic on Annapurna Road — clean, calm, welcoming.</h2>
             </div>
           </FadeUp>
           <div className="grid grid-cols-2 md:grid-cols-3 md:grid-rows-2 gap-4">
@@ -1368,7 +1336,7 @@ function HomePage() {
       </section>
 
       {/* ════ REVIEWS ════ */}
-      <section id="reviews" className="py-28 max-w-7xl mx-auto px-6">
+      <section id="reviews" className="py-16 md:py-28 max-w-7xl mx-auto px-6">
         <FadeUp>
           <div className="text-center mb-12">
             <p className="text-xs font-bold uppercase tracking-widest text-[#1f3c68] mb-3">Google Reviews</p>
@@ -1380,9 +1348,10 @@ function HomePage() {
             </div>
           </div>
         </FadeUp>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <p className="sm:hidden text-center text-xs text-[#6e6a5e] -mt-6 mb-4">Swipe to read more reviews →</p>
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 pb-3 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0">
           {google.reviews.map((r, i) => (
-            <FadeUp key={r.name} delay={i * 80}>
+            <FadeUp key={r.name} delay={i * 80} className="w-[85%] shrink-0 snap-center sm:w-auto">
               <div className={`bg-white border rounded-2xl p-6 transition-all duration-300 h-full flex flex-col ${activeReview === i ? "border-[#1f3c68]/30 shadow-lg shadow-[#1f3c68]/10 -translate-y-1" : "border-[rgba(31,60,104,0.08)]"}`}>
                 <div className="flex gap-0.5 mb-4">{[...Array(r.rating)].map((_, j) => <Star key={j} size={13} className="fill-amber-400 text-amber-400" />)}</div>
                 <p className="text-sm text-[#111d33] leading-relaxed mb-5 italic flex-1">&ldquo;{r.text}&rdquo;</p>
@@ -1404,7 +1373,7 @@ function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("google_reviews_click", { source: "reviews_section" })}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1f3c68] hover:text-[#152c50] transition-colors"
+              className="inline-flex items-center gap-2 py-3 text-sm font-semibold text-[#1f3c68] hover:text-[#152c50] transition-colors"
             >
               View all {google.reviewCount} reviews on Google
               <ArrowUpRight size={14} />
@@ -1413,51 +1382,8 @@ function HomePage() {
         </FadeUp>
       </section>
 
-      {/* ════ SPECIAL OFFER ════ */}
-      <section id="special-offer" className="scroll-mt-20 py-24 bg-gradient-to-br from-[#1f3c68] via-[#16294a] to-[#0e1c36] relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-white/5 rounded-full blur-2xl" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <FadeUp>
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
-              <Sparkles size={13} className="text-white" />
-              <span className="text-xs font-bold text-white tracking-widest uppercase">Limited-time offer</span>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-3">
-              Up to 20% Off<br />on All Dental Treatments.
-            </h2>
-            <p className="text-white/70 mb-6 text-lg">Offer valid until {OFFER_END_LABEL}. Call or WhatsApp to claim the offer and book your appointment before it ends.</p>
-            {offerActive ? (
-              <>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#c6a15b] mb-4">Offer ends in</p>
-                <div className="flex items-center justify-center gap-4 mb-3">
-                  <CountUnit value={countdown.d} label="Days" />
-                  <span className="text-white/40 text-2xl font-thin pb-5">:</span>
-                  <CountUnit value={countdown.h} label="Hours" />
-                  <span className="text-white/40 text-2xl font-thin pb-5">:</span>
-                  <CountUnit value={countdown.m} label="Min" />
-                </div>
-                <p className="text-sm text-white/50 mb-10">Deadline: {OFFER_END_LABEL}</p>
-              </>
-            ) : (
-              <p className="text-[#c6a15b] font-semibold mb-10">This offer has ended.</p>
-            )}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 bg-white text-[#1f3c68] font-bold px-8 py-4 rounded-full hover:shadow-xl hover:shadow-black/20 transition-all hover:-translate-y-0.5">
-                <Phone size={16} /> Call Now
-              </a>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white/10 border border-white/25 text-white font-bold px-8 py-4 rounded-full hover:bg-white/15 hover:border-white/50 transition-all hover:-translate-y-0.5">
-                Book on WhatsApp <MessageCircle size={16} />
-              </a>
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
       {/* ════ FAQ ════ */}
-      <section id="faq" className="py-28 max-w-3xl mx-auto px-6">
+      <section id="faq" className="py-16 md:py-28 max-w-3xl mx-auto px-6">
         <FadeUp>
           <div className="text-center mb-12">
             <p className="text-xs font-bold uppercase tracking-widest text-[#1f3c68] mb-3">Frequently Asked Questions</p>
@@ -1470,7 +1396,7 @@ function HomePage() {
       </section>
 
       {/* ════ CONTACT + BOOKING ════ */}
-      <section id="contact" className="py-24 bg-white">
+      <section id="contact" className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <FadeUp>
             <div className="text-center mb-14">
@@ -1493,7 +1419,7 @@ function HomePage() {
                     <Phone size={16} className="text-[#1f3c68] group-hover:text-white" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e] group-hover:text-white/70">Call Us</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#6e6a5e] group-hover:text-white/70">Call Us</p>
                     <p className="text-sm font-bold text-[#111d33] group-hover:text-white">{PHONE_DISPLAY}</p>
                   </div>
                 </a>
@@ -1506,7 +1432,7 @@ function HomePage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e] group-hover:text-white/70">WhatsApp</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#6e6a5e] group-hover:text-white/70">WhatsApp</p>
                     <p className="text-sm font-bold text-[#111d33] group-hover:text-white">Chat with us</p>
                   </div>
                 </a>
@@ -1515,7 +1441,7 @@ function HomePage() {
                     <Clock size={16} className="text-[#1f3c68]" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e]">Hours</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#6e6a5e]">Hours</p>
                     <p className="text-xs font-semibold text-[#111d33]">{CLINIC.hoursDetail}</p>
                   </div>
                 </div>
@@ -1526,9 +1452,9 @@ function HomePage() {
                     <MapPin size={16} className="text-[#1f3c68]" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e]">Address</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#6e6a5e]">Address</p>
                     <p className="text-xs font-semibold text-[#111d33]">{CLINIC.addressLine1}<br />{CLINIC.addressLine2}<br />{CLINIC.addressLine3}<br />{CLINIC.city}</p>
-                    <p className="text-[10px] font-semibold text-[#1f3c68] mt-1 flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+                    <p className="text-xs font-semibold text-[#1f3c68] mt-1 flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
                       Get Directions <ArrowUpRight size={10} />
                     </p>
                   </div>
@@ -1559,7 +1485,7 @@ function HomePage() {
                   >
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="sm:col-span-2">
-                        <label htmlFor="booking-name" className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e] block mb-1.5">
+                        <label htmlFor="booking-name" className="text-xs font-bold uppercase tracking-wider text-[#6e6a5e] block mb-1.5">
                           Full Name<span className="text-red-500 ml-0.5" aria-hidden>*</span>
                         </label>
                         <input
@@ -1585,7 +1511,7 @@ function HomePage() {
                       </div>
 
                       <div>
-                        <label htmlFor="booking-phone" className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e] block mb-1.5">
+                        <label htmlFor="booking-phone" className="text-xs font-bold uppercase tracking-wider text-[#6e6a5e] block mb-1.5">
                           Mobile Number<span className="text-red-500 ml-0.5" aria-hidden>*</span>
                         </label>
                         <div className="flex">
@@ -1629,7 +1555,7 @@ function HomePage() {
                         const hasError = Boolean(errors[f.key]);
                         return (
                           <div key={f.key}>
-                            <label htmlFor={`booking-${f.key}`} className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e] block mb-1.5">
+                            <label htmlFor={`booking-${f.key}`} className="text-xs font-bold uppercase tracking-wider text-[#6e6a5e] block mb-1.5">
                               {f.label}
                             </label>
                             <input
@@ -1656,7 +1582,7 @@ function HomePage() {
                       })}
                     </div>
                     <div>
-                      <label htmlFor="booking-service" className="text-[10px] font-bold uppercase tracking-wider text-[#6e6a5e] block mb-1.5">Treatment Interest</label>
+                      <label htmlFor="booking-service" className="text-xs font-bold uppercase tracking-wider text-[#6e6a5e] block mb-1.5">Treatment Interest</label>
                       <select id="booking-service" {...register("service")}
                         className="w-full bg-white border border-[rgba(31,60,104,0.15)] rounded-xl px-4 py-3 text-sm text-[#111d33] focus:outline-none focus:border-[#1f3c68] focus:ring-2 focus:ring-[#1f3c68]/10 transition">
                         <option value="">Select a service...</option>
@@ -1689,23 +1615,18 @@ function HomePage() {
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             <div>
               <div className="flex items-center gap-2.5 mb-4">
-                <img src={logoImg} alt="Yashvantè Sorriso logo"
+                <img src={logoImg} alt="Dr Ishika Thakur Dental Clinic logo"
                   className="w-10 h-10 rounded-full object-cover ring-1 ring-[#c6a15b]/50" />
-                <span className="font-bold text-lg font-['Playfair_Display',serif]">Yashvantè <span className="text-[#c6a15b]">Sorriso</span></span>
+                <span className="flex flex-col leading-tight"><span className="font-bold text-lg font-['Playfair_Display',serif]">Yashvantè <span className="text-[#c6a15b]">Sorriso</span></span><span className="text-[11px] font-semibold tracking-wide text-white/60">Dr Ishika Thakur Dental Clinic</span></span>
               </div>
               <p className="text-sm text-white/50 leading-relaxed mb-5">
                 Dr. Ishika Thakur · Annapurna Road, Indore. Gentle care, clear advice, and convenient evening appointments.
               </p>
               <div className="flex gap-3">
                 <a href={CLINIC.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                  className="w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center transition-colors">
+                  className="w-11 h-11 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center transition-colors">
                   <Instagram size={15} className="text-white/60" />
                 </a>
-                {[Twitter, Facebook].map((Icon, i) => (
-                  <button key={i} aria-label="Social media" className="w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center transition-colors">
-                    <Icon size={15} className="text-white/60" />
-                  </button>
-                ))}
               </div>
             </div>
             <div>
@@ -1713,7 +1634,7 @@ function HomePage() {
               <ul className="space-y-2">
                 {TREATMENTS.map(t => (
                   <li key={t.id}>
-                    <Link to={`/treatments/${t.id}`} onClick={() => trackEvent("treatment_open", { treatment_id: t.id })} className="text-sm text-white/60 hover:text-white transition-colors text-left">{t.title}</Link>
+                    <Link to={`/treatments/${t.id}`} onClick={() => trackEvent("treatment_open", { treatment_id: t.id })} className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-colors text-left">{t.title}</Link>
                   </li>
                 ))}
               </ul>
@@ -1721,8 +1642,8 @@ function HomePage() {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">Clinic</p>
               <ul className="space-y-2">
-                {["About Dr. Ishika", "Clinic Photos", "Before & After", "Google Reviews", "Special Offer", "FAQ"].map(l => (
-                  <li key={l}><a href="#" className="text-sm text-white/60 hover:text-white transition-colors">{l}</a></li>
+                {[["About Dr. Ishika", "#about"], ["Clinic Photos", "#gallery"], ["Before & After", "#results"], ["Google Reviews", "#reviews"], ["FAQ", "#faq"], ["Book an Appointment", "#book"]].map(([l, h]) => (
+                  <li key={l}><a href={h} className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-colors">{l}</a></li>
                 ))}
               </ul>
             </div>
@@ -1747,12 +1668,7 @@ function HomePage() {
             </div>
           </div>
           <div className="border-t border-white/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-white/30">© 2026 Yashvantè Sorriso Dental Studio. All rights reserved.</p>
-            <div className="flex gap-6">
-              {["Privacy Policy", "Terms of Service", "Accessibility"].map(l => (
-                <a key={l} href="#" className="text-xs text-white/30 hover:text-white/60 transition-colors">{l}</a>
-              ))}
-            </div>
+            <p className="text-xs text-white/30">© 2026 Dr Ishika Thakur Dental Clinic. All rights reserved.</p>
           </div>
         </div>
       </footer>

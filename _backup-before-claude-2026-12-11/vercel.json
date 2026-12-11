@@ -1,0 +1,27 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "dr-ishika-thakur-dental-website.vercel.app"
+        }
+      ],
+      "destination": "https://drishikathakur.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.drishikathakur.in"
+        }
+      ],
+      "destination": "https://drishikathakur.in/$1",
+      "permanent": true
+    }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
