@@ -1642,7 +1642,7 @@ function HomePage() {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">Clinic</p>
               <ul className="space-y-2">
-                {[["About Dr. Ishika", "#about"], ["Clinic Photos", "#gallery"], ["Before & After", "#results"], ["Google Reviews", "#reviews"], ["FAQ", "#faq"], ["Book an Appointment", "#book"]].map(([l, h]) => (
+                {[["About Dr. Ishika", "#about"], ["Clinic Photos", "#gallery"], ["Before & After", "#results"], ["Google Reviews", "#reviews"], ["FAQ", "#faq"], ["Book an Appointment", "#book"], ["Privacy Policy", "/privacy"]].map(([l, h]) => (
                   <li key={l}><a href={h} className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-colors">{l}</a></li>
                 ))}
               </ul>
@@ -1676,6 +1676,57 @@ function HomePage() {
   );
 }
 
+
+/* ════════════════════════════════════════════
+   PRIVACY POLICY (needed for Meta / Google lead forms)
+════════════════════════════════════════════ */
+function PrivacyPage() {
+  useEffect(() => {
+    applySeo("/privacy");
+  }, []);
+  const H = ({ children }: { children: React.ReactNode }) => (
+    <h2 className="text-xl md:text-2xl font-bold text-[#111d33] mt-10 mb-3 font-['Playfair_Display',serif]">{children}</h2>
+  );
+  return (
+    <div className="min-h-screen bg-[#faf7f0] text-[#111d33]" style={{ fontFamily: "'Manrope', sans-serif" }}>
+      <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[rgba(31,60,104,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5">
+            <img src={logoImg} alt="Dr Ishika Thakur Dental Clinic logo" className="w-9 h-9 rounded-full object-cover ring-1 ring-[rgba(31,60,104,0.15)]" />
+            <span className="font-bold tracking-tight font-['Playfair_Display',serif]">Dr Ishika Thakur Dental Clinic</span>
+          </Link>
+          <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 bg-[#1f3c68] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#152c50] transition-colors">
+            <Phone size={14} /> Call
+          </a>
+        </div>
+      </header>
+      <main className="max-w-3xl mx-auto px-6 py-12 md:py-16 text-[15px] leading-relaxed text-[#2b2f3a]">
+        <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[#111d33] font-['Playfair_Display',serif]">Privacy Policy</h1>
+        <p className="mt-3 text-sm text-[#6e6a5e]">Last updated: 12 December 2026</p>
+        <p className="mt-6">This policy explains how Dr Ishika Thakur Dental Clinic, 10, Annapurna Rd, near Jawa showroom, Indore, Madhya Pradesh 452009 (“we”, “us”), collects and uses your personal information when you contact us through this website, WhatsApp, phone, or a form on Facebook or Instagram.</p>
+        <H>What we collect</H>
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>Your name, mobile number and email address</li>
+          <li>The treatment or concern you tell us about, and your preferred day or time for an appointment</li>
+          <li>Any message you choose to send us</li>
+        </ul>
+        <p className="mt-3">We do not ask for medical records, payment details or ID documents through online forms.</p>
+        <H>Why we use it</H>
+        <p>Only to contact you about your enquiry: to call or message you, answer your questions, and book or remind you of an appointment. We do not use it for anything else without asking you.</p>
+        <H>Who we share it with</H>
+        <p>We never sell or rent your information. It is handled only by the clinic and by the services we use to receive your enquiry: Meta (Facebook and Instagram forms), Google, WhatsApp and our website form provider. Each of these has its own privacy policy. We may share information if the law requires it.</p>
+        <H>How long we keep it</H>
+        <p>If you do not become a patient, we delete your enquiry details within 12 months. If you visit us, your treatment records are kept as long as the law requires for dental records.</p>
+        <H>Your choices and rights</H>
+        <p>You can ask us at any time to see, correct or delete your information, or to stop contacting you. Under India’s Digital Personal Data Protection Act, 2023, you can also withdraw your consent. Just call or message us, or send an email, and we will act on it within 7 days.</p>
+        <H>Contact</H>
+        <p>Dr Ishika Thakur Dental Clinic<br />10, Annapurna Rd, near Jawa showroom, Indore, Madhya Pradesh 452009<br />Phone / WhatsApp: +91 92327 09987<br />Email: {CLINIC.email}</p>
+        <p className="mt-10"><Link to="/" className="font-semibold text-[#1f3c68] underline">← Back to home</Link></p>
+      </main>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -1684,6 +1735,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/treatments/:slug" element={<TreatmentPage />} />
         <Route path="/smile-gallery" element={<SmileGalleryPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
       </Routes>
     </>
   );

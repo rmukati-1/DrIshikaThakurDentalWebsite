@@ -96,6 +96,17 @@ export const SEO_PAGES = [
       "Treatment cases and clinic photos from Dr Ishika Thakur Dental Clinic, Annapurna Rd near Jawa showroom, Indore.",
     intro: ["Treatment cases and photos from our clinic on Annapurna Road, Indore."],
   },
+  {
+    path: "/privacy",
+    h1: "Privacy Policy",
+    title: "Privacy Policy | Dr Ishika Thakur Dental Clinic, Indore",
+    description:
+      "How Dr Ishika Thakur Dental Clinic, Annapurna Rd, Indore, collects and uses your name, phone number and email when you contact us or fill in a form.",
+    intro: [
+      "We collect your name, mobile number, email and the details of your enquiry only to contact you and book your appointment. We never sell or rent your information.",
+      "You can ask us to see, correct or delete your information at any time by calling or messaging +91 92327 09987.",
+    ],
+  },
 ];
 
 export function findSeoPage(path) {
